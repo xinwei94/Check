@@ -1,0 +1,75 @@
+// 各模块相同配置
+apply {
+    if (isRelease) {
+        plugins.apply('com.android.library')
+    } else {
+        plugins.apply('com.android.application')
+    }
+    plugins.apply('org.jetbrains.kotlin.android')
+    plugins.apply('kotlin-parcelize')
+}
+
+android {
+    compileSdk buildVersion.compileSdk
+
+    defaultConfig {
+        minSdk buildVersion.minSdk
+        targetSdk buildVersion.targetSdk
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        vectorDrawables {
+            useSupportLibrary true
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+    buildFeatures {
+        //compose true
+        viewBinding true
+    }
+    composeOptions {
+        kotlinCompilerExtensionVersion '1.4.3'
+    }
+    packaging {
+        resources {
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
+        }
+    }
+
+    sourceSets {
+        main {
+            if (isRelease) {
+                manifest.srcFile 'src/main/AndroidManifest.xml'
+                //正式包不包含debug文件夹代码
+                java.exclude '**/debug/**'
+            } else {
+                manifest.srcFile 'src/main/AndroidManifestDebug.xml'
+            }
+        }
+    }
+}
+
+dependencies {
+
+    implementation androidX.core_ktx
+    implementation androidX.lifecycle_ktx
+    implementation androidX.appcompat
+    implementation androidX.constraintlayout
+    implementation google.material
+
+    implementation project(':module-base')
+}

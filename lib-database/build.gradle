@@ -1,0 +1,31 @@
+apply from: "../library.gradle"
+
+apply {
+    plugins.apply('com.google.devtools.ksp')
+    //plugins.apply('com.google.dagger.hilt.android')
+    plugins.apply("org.jetbrains.kotlin.plugin.serialization")
+}
+
+android {
+    namespace 'com.zn.libdatabase'
+}
+
+dependencies {
+
+    // Room
+    implementation room.room_runtime
+    implementation room.room_ktx
+    ksp kspDeps.room_compiler
+
+    // Hilt
+//    implementation hiltDeps.hilt_android
+//    ksp kspDeps.hilt_compiler
+
+    implementation kotlinDeps.serialization_json
+
+    //implementation 自己可见
+    //api 继承该模块的也可见
+}
+
+
+

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <declare-styleable name="GradientBackgroundView" tools:ignore="ResourceName">
+        <attr name="startColor" format="color" />
+        <attr name="endColor" format="color" />
+        <attr name="defaultStartColor" format="color" />
+        <attr name="defaultEndColor" format="color" />
+        <attr name="animationDuration" format="integer" />
+        <attr name="animationDirection">
+            <flag name="topToBottom" value="0" />
+            <flag name="bottomToTop" value="1" />
+            <flag name="leftToRight" value="2" />
+            <flag name="rightToLeft" value="3" />
+        </attr>
+    </declare-styleable>
+</resources>

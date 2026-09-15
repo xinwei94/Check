@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Check</string>
+
+    <string name="app_target">Target</string>
+    <string name="app_check">Check</string>
+    <string name="app_timer">Timer</string>
+    <string name="app_me">Me</string>
+</resources>

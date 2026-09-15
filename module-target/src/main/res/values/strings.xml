@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">module-target</string>
+
+    <string name="target_tab_day">Day</string>
+    <string name="target_tab_week">Week</string>
+    <string name="target_tab_month">Month</string>
+    <string name="target_tab_year">Year</string>
+    <string name="target_edit_title">Edit</string>
+    <string name="target_edit_input_hint">Add new target</string>
+
+    <string name="target_toast_success">Operation successful</string>
+    <string name="target_toast_failed">Operation failed</string>
+
+    <string name="target_dialog_delete_title">Delete Target</string>
+    <string name="target_dialog_delete_msg">Are you delete %1s ?</string>
+
+    <string name="target_plan_add">Add</string>
+
+    <string name="target_dialog_plan_add_title">Add New Plan</string>
+    <string name="target_dialog_plan_btn_add">Create New Target</string>
+    <string name="target_dialog_plan_plan_empty">Not Plan</string>
+
+    <string name="target_day_before_yesterday">The day before yesterday</string>
+    <string name="target_day_yesterday">Yesterday</string>
+    <string name="target_day_today">Today</string>
+    <string name="target_day_tomorrow">Tomorrow</string>
+    <string name="target_day_after_tomorrow">The day after tomorrow</string>
+</resources>

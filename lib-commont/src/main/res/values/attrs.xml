@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <declare-styleable name="CommonButton">
+        <!-- 圆角 -->
+        <attr name="cb_radius" format="dimension"/>
+        <!-- Normal -->
+        <attr name="cb_startColor" format="color"/>
+        <attr name="cb_endColor" format="color"/>
+        <!-- Pressed -->
+        <attr name="cb_pressedStartColor" format="color"/>
+        <attr name="cb_pressedEndColor" format="color"/>
+        <!-- Disable -->
+        <attr name="cb_disableStartColor" format="color"/>
+        <attr name="cb_disableEndColor" format="color"/>
+        <!-- 边框 -->
+        <attr name="cb_strokeWidth" format="dimension"/>
+        <attr name="cb_strokeColor" format="color"/>
+    </declare-styleable>
+
+    <declare-styleable name="MaxHeightRecyclerView">
+        <attr name="maxHeight" format="dimension"/>
+    </declare-styleable>
+
+</resources>

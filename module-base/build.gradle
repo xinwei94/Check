@@ -1,0 +1,30 @@
+apply from: "../library.gradle"
+apply plugin: 'org.jetbrains.kotlin.android'
+
+android {
+    namespace 'com.zn.check.base'
+
+    resourcePrefix 'base_'
+
+    buildFeatures {
+        //buildConfig = true
+        viewBinding true
+    }
+}
+
+dependencies {
+    api androidX.core_ktx
+    api androidX.activity
+    api androidX.activity_ktx
+    api androidX.fragment_ktx
+    api androidX.lifecycle_ktx
+    api androidX.viewmodele_ktx
+    api androidX.appcompat
+    api androidX.material
+    api androidX.refreshlayout
+    api other.multitype
+    api kotlinDeps.serialization_json
+
+    api project(':lib-commont')
+    implementation project(':lib-database')
+}

@@ -1,0 +1,11 @@
+<resources>
+    <string name="base_loading">Loading...</string>
+    <string name="base_no_more">No More</string>
+    <string name="base_confirm">Confirm</string>
+    <string name="base_cancel">Cancel</string>
+    <string name="base_delete">Delete</string>
+    <string name="base_edit">Edit</string>
+
+    <string name="base_toast_success">Operation successful</string>
+    <string name="base_toast_failed">Operation failed</string>
+</resources>

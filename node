@@ -1,0 +1,31 @@
+app
+ │
+ ├── module-base
+ ├── lib-common
+ │
+ ├── module-a
+ ├── module-b
+ └── module-c
+
+
+module-a
+ │
+ ├── module-base
+ └── lib-common
+
+module-b
+ │
+ ├── module-base
+ └── lib-common
+
+module-c
+ │
+ ├── module-base
+ └── lib-common
+
+module-base
+ ├── lib-database
+ └── lib-common
+
+lib-common
+ └── 工具库

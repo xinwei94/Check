@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">module-timer</string>
+
+    <string name="timer_name">Timer</string>
+    <string name="timer_countdown_text">There are still %1s days left until %2s</string>
+    <string name="timer_add_title">New Timer</string>
+    <string name="timer_add_input_hint">Add new timer</string>
+    <string name="timer_add_deadline">Deadline:</string>
+    <string name="timer_add_selected_date">Selected date</string>
+    <string name="timer_add_exists">Countdown is exists</string>
+
+</resources>

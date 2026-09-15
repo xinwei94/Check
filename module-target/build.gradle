@@ -1,0 +1,19 @@
+apply from: "../module.gradle"
+
+android {
+    namespace 'com.zn.check.target'
+    resourcePrefix 'target_'
+
+    defaultConfig {
+        if (!isRelease) {
+            applicationId "com.zn.check.target"
+            versionCode 1
+            versionName "1.0"
+        }
+    }
+}
+
+dependencies {
+    implementation google.flexbox
+    implementation project(':lib-database')
+}

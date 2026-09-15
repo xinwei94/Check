@@ -1,0 +1,21 @@
+新增数据库
+1.entity文件夹下新增表数据类
+    表名: @Entity(tableName = "xxx_info")
+    主键: @PrimaryKey (自增autoGenerate = true)
+
+2.dao文件夹下新增Dao接口
+    增删改查
+
+3.db文件夹下新增操作接口
+    AppDatabase entities增加xxxEntity::class
+    AppDatabase: abstract fun xxxDao(): xxxDao
+
+4.repository文件夹下新增操作类
+    XxxRepository
+
+5.添加到RepositoryProvider，统一提供给业务层
+
+升级数据库
+1.migration文件夹下修改DatabaseMigrations，新增Migration(x, x)，加入ALL数组中;
+2.db文件夹下AppDatabase，修改version
+

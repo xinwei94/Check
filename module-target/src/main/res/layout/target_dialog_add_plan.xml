@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingBottom="16dp"
+    android:background="@drawable/base_bg_bottom_sheet"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <TextView
+        android:id="@+id/tv_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:textColor="@color/base_color_text"
+        android:textStyle="bold"
+        android:text="@string/target_dialog_plan_add_title"
+        android:layout_marginTop="8dp"
+        android:layout_marginStart="40dp"
+        android:layout_marginEnd="40dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <ImageView
+        android:id="@+id/btn_close"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@drawable/base_svg_x"
+        android:layout_marginEnd="16dp"
+        app:tint="@color/base_color_main"
+        app:layout_constraintTop_toTopOf="@+id/tv_title"
+        app:layout_constraintBottom_toBottomOf="@+id/tv_title"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <LinearLayout
+        android:id="@+id/layout_plan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="6dp"
+        android:layout_marginEnd="6dp"
+        app:layout_constraintTop_toBottomOf="@+id/tv_title">
+
+        <com.zn.libcommont.widget.MaxHeightRecyclerView
+            android:id="@+id/rv_plan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:maxHeight="150dp"
+            tools:listitem="@layout/target_item_dialog_add_target"/>
+
+        <TextView
+            android:id="@+id/tv_plan_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/base_color_text"
+            android:textSize="18sp"
+            android:text="@string/target_dialog_plan_plan_empty"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="6dp"/>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/layout_choose"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="6dp"
+        android:layout_marginEnd="6dp"
+        app:layout_constraintTop_toBottomOf="@+id/layout_plan">
+
+        <com.zn.libcommont.widget.MaxHeightRecyclerView
+            android:id="@+id/rv_choose"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:maxHeight="150dp"
+            tools:listitem="@layout/target_item_dialog_add_target"/>
+
+        <TextView
+            android:id="@+id/tv_choose_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/base_color_text"
+            android:textSize="18sp"
+            android:text="@string/target_dialog_plan_plan_empty"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="6dp"/>
+
+    </LinearLayout>
+
+    <com.zn.libcommont.widget.CommonButton
+        android:id="@+id/btn_add"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="@string/target_dialog_plan_btn_add"
+        android:textColor="@color/base_color_white"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        app:layout_constraintTop_toBottomOf="@+id/layout_choose"
+        app:cb_radius="24dp"
+        app:cb_startColor="@color/base_color_main"
+        app:cb_endColor="@color/base_color_sub"
+        app:cb_pressedStartColor="@color/base_color_sub"
+        app:cb_pressedEndColor="@color/base_color_sub"
+        app:cb_disableStartColor="#D9D9D9"
+        app:cb_disableEndColor="#BFBFBF"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

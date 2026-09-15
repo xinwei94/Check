@@ -1,0 +1,37 @@
+# Gradle
+.gradle
+/build
+**/build/
+
+# Local configuration
+local.properties
+/local.properties
+
+# Android Studio
+/.idea/
+*.iml
+*.iws
+*.ipr
+
+# Kotlin
+.kotlin/
+
+# Generated files
+captures/
+.externalNativeBuild/
+.cxx/
+
+# APK
+*.apk
+*.aab
+
+# Signing
+*.jks
+*.keystore
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary
+*.log
