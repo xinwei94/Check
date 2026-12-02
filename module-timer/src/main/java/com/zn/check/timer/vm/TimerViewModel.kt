@@ -6,6 +6,7 @@ import com.zn.check.base.viewmodel.BaseViewModel
 import com.zn.check.timer.R
 import com.zn.check.timer.bean.CountdownInfo
 import com.zn.check.timer.bean.CountdownItem
+import com.zn.check.timer.bean.CountdownStyle
 import com.zn.check.timer.bean.toCountdownInfo
 import com.zn.check.timer.bean.toCountdownItem
 import com.zn.libcommont.ext.string
@@ -41,6 +42,29 @@ class TimerViewModel : BaseViewModel() {
         val itemList = countdownList.value?.toMutableList() ?: mutableListOf()
         itemList.add(info.toCountdownItem())
         countdownList.postValue(itemList)
+    }
+
+    fun updateCountdownInfo(info: CountdownInfo) {
+        val result = countdownList.value?.map { item ->
+            if (item.info.id == info.id) {
+                when (info.style) {
+                    CountdownStyle.NORMAL -> CountdownItem.Normal(info = info)
+                    CountdownStyle.MIDDLE -> CountdownItem.Middle(info = info)
+                    CountdownStyle.LARGE -> CountdownItem.Large(info = info)
+                    else -> CountdownItem.Normal(info = info)
+                }
+            } else {
+                item
+            }
+        } ?: return
+        countdownList.postValue(result)
+    }
+
+    fun deleteCountdownInfo(info: CountdownInfo?) {
+        val result = countdownList.value?.filterNot {
+            it.info.id == info?.id
+        } ?: return
+        countdownList.postValue(result)
     }
 
 //    fun startTimer() {

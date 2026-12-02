@@ -100,7 +100,6 @@ class TimerAddFragment : BindingFragment<TimerFragmentAddBinding>() {
                 layoutCountdownNormal.root.isVisible = isVisible
 
                 if (info != null) {
-                    val progress = 75
                     layoutCountdownLarge.setData(info)
                     layoutCountdownMiddle.setData(info)
                     layoutCountdownNormal.setData(info)

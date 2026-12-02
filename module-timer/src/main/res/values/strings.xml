@@ -8,5 +8,9 @@
     <string name="timer_add_deadline">Deadline:</string>
     <string name="timer_add_selected_date">Selected date</string>
     <string name="timer_add_exists">Countdown is exists</string>
+    <string name="timer_edit_title">Edit Timer</string>
+    <string name="timer_edit_input_hint">Content</string>
+    <string name="timer_edit_dialog_delete_title">Delete Timer</string>
+    <string name="timer_edit_dialog_delete_msg">Are you delete %1s ?</string>
 
 </resources>

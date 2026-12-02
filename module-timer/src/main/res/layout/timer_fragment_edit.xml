@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <ImageView
+        android:id="@+id/btn_back"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="10dp"
+        android:src="@drawable/base_svg_arrow_left"
+        app:tint="@color/base_color_main"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <TextView
+        android:id="@+id/tv_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="@color/base_color_main"
+        android:textStyle="bold"
+        android:textSize="22sp"
+        android:text="@string/timer_edit_title"
+        android:layout_marginEnd="40dp"
+        app:layout_constraintTop_toTopOf="@+id/btn_back"
+        app:layout_constraintBottom_toBottomOf="@+id/btn_back"
+        app:layout_constraintStart_toEndOf="@+id/btn_back"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <EditText
+        android:id="@+id/et_input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:maxHeight="96dp"
+        android:background="@drawable/base_bg_edit_input"
+        android:textCursorDrawable="@drawable/base_cursor_input"
+        android:textSize="18sp"
+        android:textColor="@color/base_color_text"
+        android:textColorHint="@color/base_color_sub"
+        android:hint="@string/timer_edit_input_hint"
+        android:gravity="center_vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="40dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@+id/tv_title"
+        tools:text=""/>
+
+    <TextView
+        android:id="@+id/tv_deadline_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:textColor="@color/base_color_text"
+        android:text="@string/timer_add_deadline"
+        android:layout_marginTop="32dp"
+        android:layout_marginStart="16dp"
+        app:layout_constraintTop_toBottomOf="@+id/et_input"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <TextView
+        android:id="@+id/tv_deadline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:textColor="@color/base_color_text"
+        android:layout_marginStart="8dp"
+        app:layout_constraintTop_toTopOf="@+id/tv_deadline_name"
+        app:layout_constraintBottom_toBottomOf="@+id/tv_deadline_name"
+        app:layout_constraintStart_toEndOf="@+id/tv_deadline_name"
+        tools:text="yyyy-MM-dd"/>
+
+    <include
+        android:id="@+id/layout_countdown_large"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        layout="@layout/timer_item_countdown_large"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        app:layout_constraintTop_toBottomOf="@+id/tv_deadline_name"/>
+
+    <include
+        android:id="@+id/layout_countdown_middle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        layout="@layout/timer_item_countdown_middle"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="16dp"
+        app:layout_constraintHorizontal_weight="2"
+        app:layout_constraintTop_toBottomOf="@+id/layout_countdown_large"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/layout_countdown_normal"/>
+
+    <include
+        android:id="@+id/layout_countdown_normal"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        layout="@layout/timer_item_countdown_normal"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        app:layout_constraintHorizontal_weight="1"
+        app:layout_constraintTop_toBottomOf="@+id/layout_countdown_large"
+        app:layout_constraintStart_toEndOf="@+id/layout_countdown_middle"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <com.zn.libcommont.widget.CommonButton
+        android:id="@+id/btn_save"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="@string/base_save"
+        android:textColor="@color/base_color_main"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintBottom_toTopOf="@+id/btn_delete"
+        app:cb_radius="24dp"
+        app:cb_startColor="@color/base_color_white"
+        app:cb_endColor="@color/base_color_white"
+        app:cb_pressedStartColor="@color/base_color_white"
+        app:cb_pressedEndColor="@color/base_color_white"
+        app:cb_strokeWidth="1dp"
+        app:cb_strokeColor="@color/base_color_main"/>
+
+    <com.zn.libcommont.widget.CommonButton
+        android:id="@+id/btn_delete"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="@string/base_delete"
+        android:textColor="@color/base_color_waring"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:cb_radius="24dp"
+        app:cb_startColor="@color/base_color_white"
+        app:cb_endColor="@color/base_color_white"
+        app:cb_pressedStartColor="@color/base_color_white"
+        app:cb_pressedEndColor="@color/base_color_white"
+        app:cb_strokeWidth="1dp"
+        app:cb_strokeColor="@color/base_color_waring"/>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

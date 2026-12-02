@@ -13,6 +13,9 @@
             android:name=".add.TimerAddActivity"
             android:theme="@style/Theme.Check"/>
 
+        <activity android:name=".edit.TimerEditActivity"
+            android:theme="@style/Theme.Check"/>
+
     </application>
 
 </manifest>

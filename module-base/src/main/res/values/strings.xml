@@ -5,6 +5,7 @@
     <string name="base_cancel">Cancel</string>
     <string name="base_delete">Delete</string>
     <string name="base_edit">Edit</string>
+    <string name="base_save">Save</string>
 
     <string name="base_toast_success">Operation successful</string>
     <string name="base_toast_failed">Operation failed</string>

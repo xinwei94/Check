@@ -2,35 +2,28 @@ package com.zn.check.timer.bean
 
 sealed class CountdownItem {
 
+    abstract val info: CountdownInfo
+
     open val spanSize: Int = 1
 
-    data class Normal(
-        val info: CountdownInfo
-    ): CountdownItem() {
-        val diffHash: Int by lazy {
-            info.diffHash
-        }
+    val diffHash: Int
+        get() = info.diffHash
 
+    data class Normal(
+        override val info: CountdownInfo
+    ) : CountdownItem() {
         override val spanSize = 1
     }
 
     data class Middle(
-        val info: CountdownInfo
-    ): CountdownItem() {
-        val diffHash: Int by lazy {
-            info.diffHash
-        }
-
+        override val info: CountdownInfo
+    ) : CountdownItem() {
         override val spanSize = 2
     }
 
     data class Large(
-        val info: CountdownInfo
-    ): CountdownItem() {
-        val diffHash: Int by lazy {
-            info.diffHash
-        }
-
+        override val info: CountdownInfo
+    ) : CountdownItem() {
         override val spanSize = 3
     }
 }
