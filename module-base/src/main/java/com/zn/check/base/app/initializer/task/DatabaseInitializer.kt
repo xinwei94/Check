@@ -10,6 +10,6 @@ class DatabaseInitializer : AppInitializer {
     override val priority = InitPriority.DATABASE
 
     override fun init(application: Application) {
-        DatabaseManager.init(application)
+        DatabaseManager.initialize(application)
     }
 }

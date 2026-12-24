@@ -32,11 +32,15 @@ import com.zn.libdatabase.entity.TestEntity
         PlanDayTaskEntity::class,
         CountdownInfoEntity::class,
     ],
-    version = 3,
+    version = AppDatabase.DATABASE_VERSION,
     exportSchema = false //TODO
 )
 @TypeConverters(AppConverters::class)
 abstract class AppDatabase : RoomDatabase() {
+
+    companion object {
+        const val DATABASE_VERSION = 3 // 数据库版本
+    }
 
     abstract fun testDao(): TestDao
 
