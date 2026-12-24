@@ -44,6 +44,11 @@ abstract class BaseBottomSheetDialogFragment<VB : ViewBinding>
      */
     open fun skipCollapsed(): Boolean = true
 
+    /**
+     * 按屏幕高度比例显示
+     */
+    open fun heightRatio(): Float? = null
+
     override fun onCreateDialog(
         savedInstanceState: Bundle?
     ): Dialog {
@@ -95,6 +100,18 @@ abstract class BaseBottomSheetDialogFragment<VB : ViewBinding>
     ) {
         initView()
         initData()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        val ratio = heightRatio() ?: return
+        val bottomSheet = dialog
+            ?.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
+            ?: return
+        val screenHeight = resources.displayMetrics.heightPixels
+        bottomSheet.layoutParams = bottomSheet.layoutParams.apply {
+            height = (screenHeight * ratio).toInt()
+        }
     }
 
     override fun onDestroyView() {

@@ -1,8 +1,10 @@
 package com.zn.libdatabase
 
 import com.zn.libdatabase.repository.CountdownInfoRepository
+import com.zn.libdatabase.repository.PlanDayRepository
 import com.zn.libdatabase.repository.PlanInfoRepository
 import com.zn.libdatabase.repository.TargetInfoRepository
+import com.zn.libdatabase.repository.TargetTaskRepository
 import com.zn.libdatabase.repository.TargetTypeRepository
 import com.zn.libdatabase.repository.TestRepository
 
@@ -27,6 +29,14 @@ object RepositoryProvider {
 
     val planInfoRepository by lazy {
         PlanInfoRepository()
+    }
+
+    val planDayRepository by lazy {
+        PlanDayRepository()
+    }
+
+    val targetTaskRepository by lazy {
+        TargetTaskRepository()
     }
 
     val countdownInfoRepository by lazy {

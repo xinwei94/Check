@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:paddingTop="3dp"
+    android:paddingBottom="3dp"
+    android:orientation="horizontal">
+
+    <EditText
+        android:id="@+id/et_content"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_weight="1"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:gravity="center_vertical"
+        android:maxLines="1"
+        android:background="@null"
+        android:textColor="@color/base_color_text_gray"
+        android:textSize="16sp" />
+
+    <ImageView
+        android:id="@+id/btn_up"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:rotation="-90"
+        android:layout_marginStart="16dp"
+        android:src="@drawable/base_svg_ui_arrow_forward"
+        app:tint="@color/base_color_main" />
+
+    <ImageView
+        android:id="@+id/btn_delete"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="16dp"
+        android:src="@drawable/base_svg_ui_close"
+        app:tint="@color/base_color_waring" />
+
+</LinearLayout>

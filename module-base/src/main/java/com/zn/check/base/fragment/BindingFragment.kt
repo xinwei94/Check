@@ -28,10 +28,14 @@ abstract class BindingFragment<T : ViewBinding> : BaseFragment() {
     }
 
     open fun initView() {
-
+        setPageMarginTop(getStatusBarHeight())
     }
 
     open fun initData() {
+
+    }
+
+    open fun setPageMarginTop(statusBarHeight: Int) {
 
     }
 

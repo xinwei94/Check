@@ -14,6 +14,7 @@ import com.zn.check.base.service.ITimerService
 import com.zn.libcommont.log.Logging
 import com.zn.check.databinding.ActivityMainBinding
 import com.zn.check.databinding.LayoutMainTabItemBinding
+import com.zn.libcommont.ext.color
 
 class MainActivity : BaseActivity() {
 
@@ -81,6 +82,12 @@ class MainActivity : BaseActivity() {
         tabTimer.setSelect(index == TAB_INDEX_TIMER)
         tabMe.setSelect(index == TAB_INDEX_ME)
         viewPager.currentItem = index
+
+        //修改状态栏颜色
+        updateStatusBarColor(
+            if (index == TAB_INDEX_TARGET) com.zn.check.base.R.color.base_target_bg.color()
+            else com.zn.check.base.R.color.base_color_main.color(),
+            index == TAB_INDEX_TARGET)
     }
 
     private fun LayoutMainTabItemBinding.setRes(item: TabItem) {
@@ -102,6 +109,7 @@ class MainActivity : BaseActivity() {
         }
         ivIcon.imageTintList = ContextCompat.getColorStateList(this@MainActivity, colorRes)
         tvName.setTextColor(getColor(colorRes))
+        layoutSelected.isSelected = isSelect
     }
 
     class MainPagerAdapter(

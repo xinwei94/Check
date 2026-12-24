@@ -91,7 +91,7 @@ class DrawableBuilder {
                 setColor(solidColor)
             }
 
-            if (cornerRadii != null) {
+            if (this@DrawableBuilder.cornerRadii != null) {
                 this.cornerRadii = this@DrawableBuilder.cornerRadii
             } else {
                 this.cornerRadius = this@DrawableBuilder.cornerRadius

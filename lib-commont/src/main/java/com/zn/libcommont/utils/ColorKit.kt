@@ -25,13 +25,9 @@ object ColorKit {
     }
 
     @ColorInt
-    fun parse(color: String): Int {
-        return try {
-            Color.parseColor(color)
-        } catch (e: Exception) {
-            Color.BLACK
-        }
-    }
+    fun parse(color: String) = runCatching {
+        Color.parseColor(if (color.startsWith("#")) color else "#$color")
+    }.getOrDefault(Color.GRAY)
 
     @ColorInt
     fun rgb(

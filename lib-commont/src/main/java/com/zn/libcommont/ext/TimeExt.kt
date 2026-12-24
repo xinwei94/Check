@@ -141,3 +141,58 @@ fun Long.dayOffset(): Long {
         toLocalDate()
     )
 }
+fun LocalDate.dayOffset(): Long {
+    return ChronoUnit.DAYS.between(
+        LocalDate.now(),
+        this
+    )
+}
+
+
+/**
+ * LocalDate传参
+ * 不建议直接将 LocalDate 放入 Bundle 的 arguments，因为 LocalDate 本身没有实现 Parcelable 或 Serializable
+ * 推荐转换为时间戳
+ */
+fun LocalDate.toBundleValue(): Long {
+    return toEpochDay() //返回的是：从 1970-01-01（Unix Epoch）到当前日期经过的天数
+}
+
+fun Long.toLocalDateForBundle(): LocalDate {
+    return LocalDate.ofEpochDay(this)
+}
+
+
+fun LocalDate.isToday(): Boolean {
+    return isEqual(LocalDate.now())
+}
+
+fun LocalDate.isBeforeToday(): Boolean {
+    return isBefore(LocalDate.now())
+}
+
+fun LocalDate.isTodayOrBefore(): Boolean {
+    return !isAfter(LocalDate.now())
+}
+
+fun LocalDate.isAfterToday(): Boolean {
+    return isAfter(LocalDate.now())
+}
+
+fun LocalDate.isSameMonth(other: LocalDate): Boolean {
+    return year == other.year && month == other.month
+}
+
+/**
+ * 从某天零点到当前时间的毫秒数(考虑时区)
+ * * 过去的日期：返回大于一天的毫秒数。
+ * * 今天：返回当天零点到当前时间的毫秒数。
+ * * 未来的日期：返回负数。
+ */
+fun LocalDate.millisUntilNow(): Long {
+    val startMillis = atStartOfDay(ZoneId.systemDefault())
+        .toInstant()
+        .toEpochMilli()
+
+    return System.currentTimeMillis() - startMillis
+}

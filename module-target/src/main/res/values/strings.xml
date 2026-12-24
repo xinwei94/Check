@@ -14,15 +14,63 @@
     <string name="target_dialog_delete_title">Delete Target</string>
     <string name="target_dialog_delete_msg">Are you delete %1s ?</string>
 
-    <string name="target_plan_add">Add</string>
 
-    <string name="target_dialog_plan_add_title">Add New Plan</string>
+
+    <string name="target_plan_add">Add</string>
+    <string name="target_plan_adding">Adding</string>
+    <string name="target_drag_hint_remove">Remove task</string>
+
+    <string name="target_dialog_plan_add_title">Add Plan %2$d/%1$d</string>
     <string name="target_dialog_plan_btn_add">Create New Target</string>
     <string name="target_dialog_plan_plan_empty">Not Plan</string>
+    <string name="target_dialog_plan_duration_none">None</string>
+    <string name="target_dialog_plan_add_tips">Added %1$s</string>
 
     <string name="target_day_before_yesterday">The day before yesterday</string>
     <string name="target_day_yesterday">Yesterday</string>
     <string name="target_day_today">Today</string>
     <string name="target_day_tomorrow">Tomorrow</string>
     <string name="target_day_after_tomorrow">The day after tomorrow</string>
+
+    <string name="target_task_list">Target list</string>
+    <string name="target_create_new_task">Create New Target</string>
+    <string name="target_search_task">Search target</string>
+
+    <string name="target_create_task">Create target task</string>
+    <string name="target_create_icon">Icon</string>
+    <string name="target_create_color">Color</string>
+    <string name="target_create_type_times">%1$d times a %2$s</string>
+
+    <string name="target_type_once">Once</string>
+    <string name="target_type_day">Day</string>
+    <string name="target_type_week">Week</string>
+    <string name="target_type_month">Month</string>
+    <string name="target_type_quarter">Quarter</string>
+    <string name="target_type_year">Year</string>
+
+    <string name="target_task_deleted_name">Task</string>
+    <string name="target_task_deleted_desc">The task has been deleted</string>
+
+    <string name="target_main_plan_empty">Nothing to do</string>
+    <string name="target_main_plan_progress">Completed %1$d/%2$d</string>
+    <string name="target_main_month_title">%2$d/%1$d</string>
+
+    <string name="target_main_days_ago">%1$s days ago</string>
+    <string name="target_main_days_after">After %1$s days</string>
+
+    <string name="target_plan_task_edit_hour">%1$s hour</string>
+    <string name="target_plan_task_edit_start_time">Time</string>
+    <string name="target_plan_task_edit_duration">Duration</string>
+    <string name="target_plan_task_edit_desc_hint">Description</string>
+    <string name="target_plan_task_edit_add_subtask">Add subtask</string>
+
+    <string-array name="target_weekdays">
+        <item>Mon</item>
+        <item>Tue</item>
+        <item>Wed</item>
+        <item>Thu</item>
+        <item>Fri</item>
+        <item>Sat</item>
+        <item>Sun</item>
+    </string-array>
 </resources>

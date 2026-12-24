@@ -1,0 +1,7 @@
+<resources>
+    <string name="str_seconds">秒</string>
+    <string name="str_minute">分钟</string>
+    <string name="str_hour">小时</string>
+    <string name="str_day">天</string>
+
+</resources>

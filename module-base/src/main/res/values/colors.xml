@@ -1,15 +1,113 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="base_color_transparent">#00000000</color>
     <color name="base_color_black">#FF000000</color>
     <color name="base_color_white">#FFFFFFFF</color>
+    <color name="base_color_white_30">#4DFFFFFF</color>
+    <color name="base_color_white_50">#80FFFFFF</color>
+    <color name="base_color_white_55">#8CFFFFFF</color>
+    <color name="base_color_white_60">#99FFFFFF</color>
+    <color name="base_color_white_65">#A6FFFFFF</color>
+    <color name="base_color_white_70">#B3FFFFFF</color>
+    <color name="base_color_white_75">#BFFFFFFF</color>
+    <color name="base_color_white_80">#CCFFFFFF</color>
+    <color name="base_color_white_85">#D9FFFFFF</color>
+    <color name="base_color_white_90">#E6FFFFFF</color>
+    <color name="base_color_black_10">#1A000000</color>
+    <color name="base_color_black_20">#33000000</color>
+    <color name="base_color_black_30">#4D000000</color>
+    <color name="base_color_black_40">#66000000</color>
+    <color name="base_color_black_50">#80000000</color>
+    <color name="base_color_black_60">#99000000</color>
+    <color name="base_color_black_70">#B3000000</color>
+    <color name="base_color_black_80">#CC000000</color>
+    <color name="base_color_black_90">#E6000000</color>
 
     <color name="base_color_main">#ff7f50</color>
     <color name="base_color_sub">#f4a460</color>
     <color name="base_color_bg">#F8F6F3</color>
     <color name="base_color_gray">#DBE1E1</color>
     <color name="base_color_text">#4B4E57</color>
+    <color name="base_color_text_gray">#929292</color>
+    <color name="base_color_text_gray2">#858585</color>
 
     <color name="base_color_waring">#ff0000</color>
+
+    <color name="base_target_bg">#f4f4f2</color>
+
+    <!-- 薄荷绿-->
+    <color name="base_progress_green_10">#E8F5E9</color>
+    <color name="base_progress_green_20">#C8E6C9</color>
+    <color name="base_progress_green_30">#A5D6A7</color>
+    <color name="base_progress_green_40">#81C784</color>
+    <color name="base_progress_green_50">#66BB6A</color>
+    <color name="base_progress_green_60">#4CAF50</color>
+    <color name="base_progress_green_70">#43A047</color>
+    <color name="base_progress_green_80">#388E3C</color>
+    <color name="base_progress_green_90">#2E7D32</color>
+    <color name="base_progress_green_100">#1B5E20</color>
+
+    <!-- 薄荷绿-->
+    <color name="base_progress_blue_10">#E8EFF5</color>
+    <color name="base_progress_blue_20">#D2E0EC</color>
+    <color name="base_progress_blue_30">#B8CDDF</color>
+    <color name="base_progress_blue_40">#9BBAD2</color>
+    <color name="base_progress_blue_50">#7FA7C5</color>
+    <color name="base_progress_blue_60">#6694B8</color>
+    <color name="base_progress_blue_70">#527FA5</color>
+    <color name="base_progress_blue_80">#426B90</color>
+    <color name="base_progress_blue_90">#345777</color>
+    <color name="base_progress_blue_100">#27445F</color>
+
+    <!-- 奶油橙-->
+    <color name="base_progress_orange_10">#FFF3E0</color>
+    <color name="base_progress_orange_20">#FFE0B2</color>
+    <color name="base_progress_orange_30">#FFCC80</color>
+    <color name="base_progress_orange_40">#FFB74D</color>
+    <color name="base_progress_orange_50">#FFA726</color>
+    <color name="base_progress_orange_60">#FB8C00</color>
+    <color name="base_progress_orange_70">#F57C00</color>
+    <color name="base_progress_orange_80">#EF6C00</color>
+    <color name="base_progress_orange_90">#E65100</color>
+    <color name="base_progress_orange_100">#BF360C</color>
+
+    <!-- 薰衣草紫-->
+    <color name="base_progress_purple_10">#F3E5F5</color>
+    <color name="base_progress_purple_20">#E1BEE7</color>
+    <color name="base_progress_purple_30">#CE93D8</color>
+    <color name="base_progress_purple_40">#BA68C8</color>
+    <color name="base_progress_purple_50">#AB68B5</color>
+    <color name="base_progress_purple_60">#9C5AA8</color>
+    <color name="base_progress_purple_70">#874C96</color>
+    <color name="base_progress_purple_80">#754083</color>
+    <color name="base_progress_purple_90">#63346F</color>
+    <color name="base_progress_purple_100">#51245E</color>
+
+    <!-- 莫兰迪红-->
+    <color name="base_progress_red_10">#FCEAEA</color>
+    <color name="base_progress_red_20">#F5D0D0</color>
+    <color name="base_progress_red_30">#EEB6B6</color>
+    <color name="base_progress_red_40">#E69C9C</color>
+    <color name="base_progress_red_50">#DC8585</color>
+    <color name="base_progress_red_60">#D16F6F</color>
+    <color name="base_progress_red_70">#C45B5B</color>
+    <color name="base_progress_red_80">#AD4949</color>
+    <color name="base_progress_red_90">#963939</color>
+    <color name="base_progress_red_100">#7F2929</color>
+
+    <!-- 莫兰迪灰-->
+    <color name="base_progress_gray_10">#F2F2F2</color>
+    <color name="base_progress_gray_20">#E5E5E5</color>
+    <color name="base_progress_gray_30">#D6D6D6</color>
+    <color name="base_progress_gray_40">#C6C6C6</color>
+    <color name="base_progress_gray_50">#B5B5B5</color>
+    <color name="base_progress_gray_60">#A1A1A1</color>
+    <color name="base_progress_gray_70">#8C8C8C</color>
+    <color name="base_progress_gray_80">#777777</color>
+    <color name="base_progress_gray_90">#626262</color>
+    <color name="base_progress_gray_100">#4A4A4A</color>
+
+
 
     <!-- 常用配色 -->
     <color name="white">#ffffff</color><!--白色 -->

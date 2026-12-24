@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="target_time_resize_active" type="id" />
+    <item name="target_time_resize_start_x" type="id" />
+    <item name="target_time_resize_start_width" type="id" />
+</resources>

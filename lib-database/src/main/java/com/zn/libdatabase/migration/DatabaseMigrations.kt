@@ -56,7 +56,56 @@ object DatabaseMigrations {
         }
     }
 
+    private val MIGRATION_2_3 = object : Migration(2, 3) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS target_task (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    name TEXT NOT NULL,
+                    `desc` TEXT NOT NULL,
+                    iconId INTEGER NOT NULL,
+                    colorId INTEGER NOT NULL,
+                    type INTEGER NOT NULL,
+                    times INTEGER NOT NULL,
+                    startTime INTEGER NOT NULL,
+                    duration INTEGER NOT NULL
+                )
+                """.trimIndent()
+            )
+            db.execSQL(
+                "CREATE UNIQUE INDEX IF NOT EXISTS index_target_task_name ON target_task(name)"
+            )
+            db.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS plan_day (
+                    date TEXT NOT NULL,
+                    PRIMARY KEY(date)
+                )
+                """.trimIndent()
+            )
+            db.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS plan_day_task (
+                    planDate TEXT NOT NULL,
+                    taskId INTEGER NOT NULL,
+                    startTime INTEGER NOT NULL,
+                    duration INTEGER NOT NULL,
+                    `desc` TEXT NOT NULL,
+                    isCompleted INTEGER NOT NULL,
+                    sortOrder INTEGER NOT NULL,
+                    PRIMARY KEY(planDate, taskId, startTime),
+                    FOREIGN KEY(planDate) REFERENCES plan_day(date) ON UPDATE NO ACTION ON DELETE CASCADE,
+                    FOREIGN KEY(taskId) REFERENCES target_task(id) ON UPDATE NO ACTION ON DELETE CASCADE
+                )
+                """.trimIndent()
+            )
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_plan_day_task_taskId ON plan_day_task(taskId)")
+        }
+    }
+
     val ALL: Array<Migration> = arrayOf(
         MIGRATION_1_2,
+        MIGRATION_2_3,
     )
 }

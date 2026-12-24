@@ -13,22 +13,20 @@
     
     <androidx.cardview.widget.CardView
         android:layout_width="0dp"
-        android:layout_height="44dp"
-        android:layout_marginStart="32dp"
-        android:layout_marginEnd="32dp"
-        android:layout_marginBottom="8dp"
+        android:layout_height="@dimen/base_main_tab_height"
+        android:layout_marginStart="@dimen/base_main_tab_margin_start"
+        android:layout_marginEnd="@dimen/base_main_tab_margin_end"
+        android:layout_marginBottom="@dimen/base_main_tab_margin_bottom"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:cardBackgroundColor="@color/base_color_white"
-        app:cardCornerRadius="24dp"
-        app:cardElevation="6dp">
+        app:cardBackgroundColor="@color/base_color_white_85"
+        app:cardCornerRadius="26dp"
+        app:cardElevation="4dp">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:paddingStart="8dp"
-            android:paddingEnd="8dp">
+            android:layout_height="match_parent">
 
             <include
                 android:id="@+id/tab_target"

@@ -1,8 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-
-<!--    <declare-styleable name="TagLayout" tools:ignore="ResourceName">-->
-<!--        <attr name="multiSelect" format="boolean"/>-->
-<!--    </declare-styleable>-->
-
+<resources>
+    <declare-styleable name="TargetCategoryPicker">
+        <attr name="tcp_selectedTextSize" format="dimension" />
+        <attr name="tcp_unselectedTextSize" format="dimension" />
+        <attr name="tcp_selectedTextColor" format="color" />
+        <attr name="tcp_unselectedTextColor" format="color" />
+        <attr name="tcp_optionHeight" format="dimension" />
+    </declare-styleable>
+    <declare-styleable name="SemiCirclePickerView">
+        <attr name="scpv_dialRotation" format="float" />
+        <attr name="scpv_smallTickColor" format="color" />
+        <attr name="scpv_majorTickColor" format="color" />
+        <attr name="scpv_majorTextSize" format="dimension" />
+        <attr name="scpv_selectedTickColor" format="color" />
+        <attr name="scpv_selectedTextColor" format="color" />
+        <attr name="scpv_selectedTextSize" format="dimension" />
+    </declare-styleable>
 </resources>

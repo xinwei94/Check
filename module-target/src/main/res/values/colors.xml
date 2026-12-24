@@ -24,4 +24,109 @@
     <color name="target_note_remark_expired">#B3B3B3</color>
     <color name="target_note_border_expired">#E7E4DF</color>
 
+    <color name="target_day_select_bg">#E98283</color>
+
+    <!-- 目标任务配色 -->
+    <color name="target_task_1_1">#BF292A</color>
+    <color name="target_task_1_2">#D42D31</color>
+    <color name="target_task_1_3">#E53F3F</color>
+    <color name="target_task_1_4">#E74F4E</color>
+    <color name="target_task_1_5">#F06969</color>
+    <color name="target_task_1_6">#F08285</color>
+    <color name="target_task_1_7">#F2A4A3</color>
+    <color name="target_task_1_8">#F7C7C7</color>
+    <color name="target_task_1_9">#FAE1E3</color>
+
+    <color name="target_task_2_1">#A8430A</color>
+    <color name="target_task_2_2">#C4520D</color>
+    <color name="target_task_2_3">#D96312</color>
+    <color name="target_task_2_4">#E8751D</color>
+    <color name="target_task_2_5">#F08732</color>
+    <color name="target_task_2_6">#F59D50</color>
+    <color name="target_task_2_7">#F8B879</color>
+    <color name="target_task_2_8">#FAD2A5</color>
+    <color name="target_task_2_9">#FCE8D1</color>
+
+    <color name="target_task_3_1">#A66B00</color>
+    <color name="target_task_3_2">#BF7D00</color>
+    <color name="target_task_3_3">#D99100</color>
+    <color name="target_task_3_4">#E8A514</color>
+    <color name="target_task_3_5">#F0B82F</color>
+    <color name="target_task_3_6">#F5C94F</color>
+    <color name="target_task_3_7">#F8D979</color>
+    <color name="target_task_3_8">#FBE7A8</color>
+    <color name="target_task_3_9">#FDF2D0</color>
+
+    <color name="target_task_4_1">#176B45</color>
+    <color name="target_task_4_2">#238052</color>
+    <color name="target_task_4_3">#2D9660</color>
+    <color name="target_task_4_4">#3EAA70</color>
+    <color name="target_task_4_5">#56BA82</color>
+    <color name="target_task_4_6">#76C995</color>
+    <color name="target_task_4_7">#9AD9AE</color>
+    <color name="target_task_4_8">#BEE8C8</color>
+    <color name="target_task_4_9">#DDF3E1</color>
+
+    <color name="target_task_5_1">#006B70</color>
+    <color name="target_task_5_2">#007F85</color>
+    <color name="target_task_5_3">#00949A</color>
+    <color name="target_task_5_4">#12A6AC</color>
+    <color name="target_task_5_5">#35B6BB</color>
+    <color name="target_task_5_6">#5FC6C9</color>
+    <color name="target_task_5_7">#8AD6D6</color>
+    <color name="target_task_5_8">#B5E5E3</color>
+    <color name="target_task_5_9">#D8F1EE</color>
+
+    <color name="target_task_6_1">#1B60A1</color>
+    <color name="target_task_6_2">#1C6CB1</color>
+    <color name="target_task_6_3">#1F78BC</color>
+    <color name="target_task_6_4">#2E81C3</color>
+    <color name="target_task_6_5">#3991CC</color>
+    <color name="target_task_6_6">#4EA2DA</color>
+    <color name="target_task_6_7">#77B6E5</color>
+    <color name="target_task_6_8">#A5D2F1</color>
+    <color name="target_task_6_9">#CEE9FB</color>
+
+    <color name="target_task_7_1">#3452A3</color>
+    <color name="target_task_7_2">#345AA8</color>
+    <color name="target_task_7_3">#3A60AA</color>
+    <color name="target_task_7_4">#4166AE</color>
+    <color name="target_task_7_5">#5472B5</color>
+    <color name="target_task_7_6">#6F88C3</color>
+    <color name="target_task_7_7">#90A1D2</color>
+    <color name="target_task_7_8">#B8C5E3</color>
+    <color name="target_task_7_9">#D9DFF4</color>
+
+    <color name="target_task_8_1">#514496</color>
+    <color name="target_task_8_2">#534A9B</color>
+    <color name="target_task_8_3">#584F9F</color>
+    <color name="target_task_8_4">#5B53A1</color>
+    <color name="target_task_8_5">#635CA5</color>
+    <color name="target_task_8_6">#7B71B0</color>
+    <color name="target_task_8_7">#A195C6</color>
+    <color name="target_task_8_8">#C8BCDE</color>
+    <color name="target_task_8_9">#E3DAEA</color>
+
+    <color name="target_task_9_1">#7A2F8F</color>
+    <color name="target_task_9_2">#854193</color>
+    <color name="target_task_9_3">#90479B</color>
+    <color name="target_task_9_4">#94549C</color>
+    <color name="target_task_9_5">#9F65A6</color>
+    <color name="target_task_9_6">#B37CB3</color>
+    <color name="target_task_9_7">#C49BC7</color>
+    <color name="target_task_9_8">#DBBCD6</color>
+    <color name="target_task_9_9">#EBD8E8</color>
+
+    <color name="target_task_10_1">#9E2148</color>
+    <color name="target_task_10_2">#B82456</color>
+    <color name="target_task_10_3">#CA3064</color>
+    <color name="target_task_10_4">#D64878</color>
+    <color name="target_task_10_5">#E1628D</color>
+    <color name="target_task_10_6">#E97FA5</color>
+    <color name="target_task_10_7">#EFA0B8</color>
+    <color name="target_task_10_8">#F5BFD3</color>
+    <color name="target_task_10_9">#FBDCE7</color>
+
+
 </resources>
+

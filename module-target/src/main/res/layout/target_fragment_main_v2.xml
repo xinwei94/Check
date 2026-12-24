@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/base_target_bg">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/calendar_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="24dp">
+
+        <TextView
+            android:id="@+id/tv_month"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/base_color_text"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:layout_marginStart="16dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"/>
+
+        <TextView
+            android:id="@+id/tv_today"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="9dp"
+            android:textColor="@color/target_day_select_bg"
+            android:layout_marginTop="6dp"
+            app:layout_constraintTop_toTopOf="@+id/btn_today"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_today"
+            app:layout_constraintStart_toStartOf="@+id/btn_today"
+            app:layout_constraintEnd_toEndOf="@+id/btn_today"
+            tools:text="31"/>
+
+        <ImageView
+            android:id="@+id/btn_today"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:src="@drawable/base_svg_ui_calendar_today"
+            android:layout_marginEnd="16dp"
+            app:layout_constraintTop_toTopOf="@+id/tv_month"
+            app:layout_constraintBottom_toBottomOf="@+id/tv_month"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:tint="@color/target_day_select_bg"/>
+
+        <LinearLayout
+            android:id="@+id/layout_weekdays"
+            android:layout_width="match_parent"
+            android:layout_height="28dp"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            app:layout_constraintTop_toBottomOf="@+id/tv_month"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_view_month"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:overScrollMode="never"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@+id/layout_weekdays" />
+
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/view_pager_week"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="visible"
+            app:layout_constraintTop_toBottomOf="@+id/layout_weekdays"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/plan_sheet"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/target_bottom_sheet_bg"
+        android:elevation="4dp"
+        android:orientation="vertical"
+        app:behavior_fitToContents="false"
+        app:behavior_halfExpandedRatio="0.58"
+        app:behavior_hideable="false"
+        app:behavior_peekHeight="80dp"
+        app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
+
+        <View
+            android:layout_width="56dp"
+            android:layout_height="4dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/target_handle_bg"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <LinearLayout
+            android:id="@+id/layout_sheet_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="8dp"
+            android:layout_marginTop="24dp"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/tv_selected_date"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/base_color_text"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                tools:text="Wed"/>
+
+            <TextView
+                android:id="@+id/tv_progress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/base_color_text_gray"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/task_list"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingBottom="250dp"
+            app:layout_constraintTop_toBottomOf="@+id/layout_sheet_title"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+
+        <include
+            android:id="@+id/layout_empty"
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            android:visibility="gone"
+            layout="@layout/target_layout_empty"
+            app:layout_constraintTop_toTopOf="@+id/task_list"
+            tools:visibility="visible"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/btn_add"
+        android:layout_width="@dimen/base_main_tab_height"
+        android:layout_height="@dimen/base_main_tab_height"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="@dimen/base_main_tab_margin_start"
+        android:layout_marginBottom="@dimen/base_main_tab_margin_bottom"
+        android:clickable="true"
+        android:focusable="true"
+        android:stateListAnimator="@animator/target_add_button_state"
+        app:cardBackgroundColor="@color/base_color_white_85"
+        app:cardCornerRadius="26dp"
+        app:cardElevation="6dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/base_svg_plus"
+                app:tint="@color/base_color_text" />
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

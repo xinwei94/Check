@@ -1,0 +1,16 @@
+<resources>
+    <string name="target_plan_adding">添加中</string>
+    <string name="target_drag_hint_remove">松开删除</string>
+
+    <string name="target_main_month_title">%1$d年%2$d月</string>
+
+    <string-array name="target_weekdays">
+        <item>一</item>
+        <item>二</item>
+        <item>三</item>
+        <item>四</item>
+        <item>五</item>
+        <item>六</item>
+        <item>日</item>
+    </string-array>
+</resources>
