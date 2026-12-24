@@ -47,4 +47,5 @@ dependencies {
     implementation(project(":module-base"))
     implementation(project(":module-target"))
     implementation(project(":module-timer"))
+    implementation(project(":module-person"))
 }

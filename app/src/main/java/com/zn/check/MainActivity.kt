@@ -9,6 +9,7 @@ import androidx.viewpager2.widget.ViewPager2
 import com.zn.check.base.activity.BaseActivity
 import com.zn.check.base.fragment.BaseFragment
 import com.zn.check.base.service.CheckServiceLoader
+import com.zn.check.base.service.IPersonService
 import com.zn.check.base.service.ITargetService
 import com.zn.check.base.service.ITimerService
 import com.zn.libcommont.log.Logging
@@ -60,10 +61,11 @@ class MainActivity : BaseActivity() {
         val fragments = mutableListOf<BaseFragment>()
         val targetService = CheckServiceLoader.load(ITargetService::class.java)
         val timerService = CheckServiceLoader.load(ITimerService::class.java)
+        val personService = CheckServiceLoader.load(IPersonService::class.java)
         fragments.add(targetService?.getTargetFragment() ?: BaseFragment())
         fragments.add(BaseFragment())
         fragments.add(timerService?.getTimerFragment() ?: BaseFragment())
-        fragments.add(BaseFragment())
+        fragments.add(personService?.getPersonFragment() ?: BaseFragment())
 
         binding.viewPager.adapter = MainPagerAdapter(this, fragments)
         //binding.viewPager.offscreenPageLimit = 2
@@ -85,9 +87,12 @@ class MainActivity : BaseActivity() {
 
         //修改状态栏颜色
         updateStatusBarColor(
-            if (index == TAB_INDEX_TARGET) com.zn.check.base.R.color.base_target_bg.color()
-            else com.zn.check.base.R.color.base_color_main.color(),
-            index == TAB_INDEX_TARGET)
+            when (index) {
+                TAB_INDEX_TARGET -> com.zn.check.base.R.color.base_target_bg
+                TAB_INDEX_ME -> com.zn.check.base.R.color.base_color_white
+                else -> com.zn.check.base.R.color.base_color_main
+            }.color(),
+            index == TAB_INDEX_TARGET || index == TAB_INDEX_ME)
     }
 
     private fun LayoutMainTabItemBinding.setRes(item: TabItem) {
