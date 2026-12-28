@@ -94,6 +94,7 @@ object DatabaseMigrations {
                     `desc` TEXT NOT NULL,
                     isCompleted INTEGER NOT NULL,
                     sortOrder INTEGER NOT NULL,
+                    subtasks TEXT NOT NULL,
                     PRIMARY KEY(planDate, taskId, startTime),
                     FOREIGN KEY(planDate) REFERENCES plan_day(date) ON UPDATE NO ACTION ON DELETE CASCADE,
                     FOREIGN KEY(taskId) REFERENCES target_task(id) ON UPDATE NO ACTION ON DELETE CASCADE

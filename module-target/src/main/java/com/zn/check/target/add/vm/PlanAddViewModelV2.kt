@@ -8,8 +8,10 @@ import com.zn.check.base.viewmodel.BaseViewModel
 import com.zn.check.target.R
 import com.zn.check.target.add.bean.PlanAddItem
 import com.zn.check.target.add.bean.PlanDayTaskData
+import com.zn.check.target.add.bean.SubtaskData
 import com.zn.check.target.add.bean.TargetTaskData
 import com.zn.check.target.add.bean.TargetTaskType
+import com.zn.check.target.add.bean.toJson
 import com.zn.check.target.add.bean.toPlanDayTaskData
 import com.zn.check.target.add.bean.toTargetTaskData
 import com.zn.check.target.add.bean.toTargetTaskDataEntity
@@ -199,10 +201,11 @@ class PlanAddViewModelV2 : BaseViewModel() {
         taskId: Long,
         newStartTime: Long?,
         newDuration: Long?,
-        newDesc: String?
+        newDesc: String?,
+        newSubtasks: List<String>?
     ) {
-        Logging.i { "startTime: $startTime, taskId: $taskId, newStartTime: $newStartTime, newDuration: $newDuration, newDesc: $newDesc" }
-        val list = getEditPlanTaskItemList(startTime, taskId, newStartTime, newDuration, newDesc) ?: return
+        Logging.i { "startTime: $startTime, taskId: $taskId, newStartTime: $newStartTime, newDuration: $newDuration, newDesc: $newDesc, newSubtasks: $newSubtasks" }
+        val list = getEditPlanTaskItemList(startTime, taskId, newStartTime, newDuration, newDesc, newSubtasks) ?: return
         // 数据规范化
         val finalList = normalizeItems(list)
         publishItems(finalList)
@@ -305,6 +308,8 @@ class PlanAddViewModelV2 : BaseViewModel() {
             startTime = startTime,
             duration = duration,
             desc = desc ?: "",
+            isCompleted = subtasks?.count { it.isCompleted } == (subtasks?.size ?: 0),
+            subtasks = subtasks?.toJson() ?: ""
         )
     }
 
@@ -362,7 +367,8 @@ class PlanAddViewModelV2 : BaseViewModel() {
                 data = it.task,
                 startTime = it.startTime,
                 duration = it.duration,
-                desc = it.desc
+                desc = it.desc,
+                subtasks = it.subtasks
             )
         }
     }
@@ -515,10 +521,11 @@ class PlanAddViewModelV2 : BaseViewModel() {
         taskId: Long,
         newStartTime: Long?,
         newDuration: Long?,
-        newDesc: String?
+        newDesc: String?,
+        newSubtasks: List<String>?
     ): List<PlanAddItem>? {
-        Logging.i { "startTime: $startTime, taskId: $taskId, newStartTime: $newStartTime, newDuration: $newDuration, newDesc: $newDesc" }
-        if (newStartTime == null && newDuration == null && newDesc == null) {
+        //Logging.i { "startTime: $startTime, taskId: $taskId, newStartTime: $newStartTime, newDuration: $newDuration, newDesc: $newDesc" }
+        if (newStartTime == null && newDuration == null && newDesc == null && newSubtasks == null) {
             // 无变化
             Logging.i { "not change" }
             return null
@@ -533,7 +540,8 @@ class PlanAddViewModelV2 : BaseViewModel() {
                     && it.data.id == taskId) {
                     it.copy(
                         duration = newDuration ?: it.duration,
-                        desc = newDesc ?: it.desc)
+                        desc = newDesc ?: it.desc,
+                        subtasks = newSubtasks?.map { task -> SubtaskData(content = task) } ?: it.subtasks)
                 } else {
                     it
                 }
@@ -570,7 +578,8 @@ class PlanAddViewModelV2 : BaseViewModel() {
         val newTaskItem = (oldTaskItem as? PlanAddItem.NormalPlanItem)?.copy(
             startTime = newStartTime,
             duration = newDuration ?: oldTaskItem.duration,
-            desc = newDesc ?: oldTaskItem.desc
+            desc = newDesc ?: oldTaskItem.desc,
+            subtasks = newSubtasks?.map { task -> SubtaskData(content = task) } ?: oldTaskItem.subtasks
         ) ?: return null
         if (insertIndex == -1) {
             // 没找到，插入到AddNewItem之前

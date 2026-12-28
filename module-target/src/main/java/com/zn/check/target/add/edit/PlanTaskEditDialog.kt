@@ -16,6 +16,7 @@ import androidx.fragment.app.viewModels
 import com.zn.check.base.dialog.BaseBottomSheetDialogFragment
 import com.zn.check.base.dialog.show
 import com.zn.check.target.R
+import com.zn.check.target.add.bean.PlanAddItem
 import com.zn.check.target.add.bean.TargetTaskData
 import com.zn.check.target.add.create.vm.TargetResourceFactory
 import com.zn.check.target.databinding.TargetDialogPlanTaskEditBinding
@@ -45,25 +46,33 @@ class PlanTaskEditDialog : BaseBottomSheetDialogFragment<TargetDialogPlanTaskEdi
         const val RESULT_KEY_NEW_START_TIME = "result_new_start_time"
         const val RESULT_KEY_NEW_DURATION = "result_new_duration"
         const val RESULT_KEY_NEW_DESC = "result_new_desc"
+        const val RESULT_KEY_NEW_SUBTASKS = "result_new_subtasks"
 
         const val KEY_START_TIME = "key_start_time"
         const val KEY_START_DURATION = "key_start_duration"
         const val KEY_START_DESC = "key_start_description"
         const val KEY_TASK_DATA = "key_task_data"
+        const val KEY_SUBTASKS = "key_subtasks"
 
         const val MAX_DESC_COUNT= 50 //描述最大字数限制
+
+        fun newInstance(item: PlanAddItem.NormalPlanItem): PlanTaskEditDialog {
+            return newInstance(item.startTime, item.duration, item.desc, item.data, item.subtasks?.map { it.content })
+        }
 
         fun newInstance(
             startTime: Long,
             duration: Long,
             description: String?,
-            taskData: TargetTaskData
+            taskData: TargetTaskData,
+            subtasks: List<String>?
         ) = PlanTaskEditDialog().apply {
             arguments = bundleOf(
                 KEY_START_TIME to startTime,
                 KEY_START_DURATION to duration,
                 KEY_START_DESC to description,
-                KEY_TASK_DATA to taskData
+                KEY_TASK_DATA to taskData,
+                KEY_SUBTASKS to subtasks
             )
         }
     }
@@ -82,6 +91,10 @@ class PlanTaskEditDialog : BaseBottomSheetDialogFragment<TargetDialogPlanTaskEdi
 
     private val targetTaskData by lazy {
         requireArguments().parcelable<TargetTaskData>(KEY_TASK_DATA)
+    }
+
+    private val subtask by lazy {
+        requireArguments().getStringArrayList(KEY_SUBTASKS)
     }
 
     private val itemColor by lazy {
@@ -176,7 +189,7 @@ class PlanTaskEditDialog : BaseBottomSheetDialogFragment<TargetDialogPlanTaskEdi
         }
 
         val data = targetTaskData ?: return
-        viewModel.initData(startTime, duration, description, data)
+        viewModel.initData(startTime, duration, subtask, description, data)
 
         addDialogResultListener()
     }
@@ -304,8 +317,8 @@ class PlanTaskEditDialog : BaseBottomSheetDialogFragment<TargetDialogPlanTaskEdi
     }
 
     private fun handleSaveTask() {
-        val (newStartTime, newDuration, newDesc) = viewModel.getChangeData() ?: return
-        setEditResult(isEdit = true, newStartTime = newStartTime, newDuration = newDuration, newDesc = newDesc)
+        val result = viewModel.getChangeData() ?: return
+        setEditResult(isEdit = true, result = result)
         dismiss()
     }
 
@@ -317,11 +330,9 @@ class PlanTaskEditDialog : BaseBottomSheetDialogFragment<TargetDialogPlanTaskEdi
     private fun setEditResult(
         isEdit: Boolean? = null,
         isDelete: Boolean? = null,
-        newStartTime: Long? = null,
-        newDuration: Long? = null,
-        newDesc: String? = null,
+        result: TaskEditResult? = null
     ) {
-        Logging.i { "isEdit: $isEdit, isDelete: $isDelete, newStartTime: $newStartTime, newDuration: $newDuration, newDesc: $newDesc" }
+        Logging.i { "isEdit: $isEdit, isDelete: $isDelete, result: $result" }
         parentFragmentManager.setFragmentResult(
             REQUEST_KEY,
             bundleOf().apply {
@@ -333,14 +344,17 @@ class PlanTaskEditDialog : BaseBottomSheetDialogFragment<TargetDialogPlanTaskEdi
                 isDelete?.let {
                     putBoolean(RESULT_KEY_IS_DELETE, it)
                 }
-                newStartTime?.let {
+                result?.startTime?.let {
                     putLong(RESULT_KEY_NEW_START_TIME, it)
                 }
-                newDuration?.let {
+                result?.duration?.let {
                     putLong(RESULT_KEY_NEW_DURATION, it)
                 }
-                newDesc?.let {
+                result?.description?.let {
                     putString(RESULT_KEY_NEW_DESC, it)
+                }
+                result?.subtasks?.let {
+                    putStringArrayList(RESULT_KEY_NEW_SUBTASKS, ArrayList(it))
                 }
             }
 //            bundleOf(
@@ -360,7 +374,7 @@ class PlanTaskEditDialog : BaseBottomSheetDialogFragment<TargetDialogPlanTaskEdi
             PlanSubtaskDialog.REQUEST_KEY,
             this
         ) { _, bundle ->
-            val subtaskList = bundle.getStringArrayList(PlanSubtaskDialog.KEY_ITEM_LIST)
+            val subtaskList = bundle.getStringArrayList(PlanSubtaskDialog.RESULT_KEY_SUBTASK_LIST)
             viewModel.updateSubtasks(subtaskList)
         }
     }

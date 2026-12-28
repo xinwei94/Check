@@ -55,6 +55,9 @@ class PlanTaskEditViewModel : BaseViewModel() {
         saveEnabled.addSource(updateDuration) {
             saveEnabled.value = checkSaveEnabled(newDuration = it)
         }
+        saveEnabled.addSource(updateSubtasks) {
+            saveEnabled.value = checkSaveEnabled(newSubtasks = it)
+        }
         saveEnabled.addSource(updateDescription) {
             saveEnabled.value = checkSaveEnabled(newDesc = it)
         }
@@ -63,14 +66,16 @@ class PlanTaskEditViewModel : BaseViewModel() {
     fun initData(
         startTime: Long,
         duration: Long,
+        subtasks: List<String>?,
         description: String?,
-        data: TargetTaskData
+        data: TargetTaskData,
     ) {
-        Logging.i { "startTime: $startTime, duration: $duration, description: $description, data: $data" }
+        Logging.i { "startTime: $startTime, duration: $duration, description: $description, data: $data, subtasks: $subtasks" }
         this.duration.postValue(duration)
         this.startTime.postValue(startTime)
         this.description.postValue(description)
         this.taskData.postValue(data)
+        this.subtasks.postValue(subtasks ?: emptyList())
     }
 
     fun updateStartTimeHour(hour: Int) {
@@ -113,7 +118,7 @@ class PlanTaskEditViewModel : BaseViewModel() {
         updateDescription.postValue(desc)
     }
 
-    fun getChangeData(): Triple<Long?, Long?, String?>? {
+    fun getChangeData(): TaskEditResult? {
         // 返回Null表示对应项无修改
         val newStartTime = updateStartTime.value
         val isTimeChange = (newStartTime != startTime.value)
@@ -125,19 +130,24 @@ class PlanTaskEditViewModel : BaseViewModel() {
 
         val newDesc = updateDescription.value
         val isDescChange = (newDesc != description.value)
-        Logging.i { "isTimeChange: $isTimeChange, isDurationChange: $isDurationChange, isDescChange: $isDescChange" }
-        if (isTimeChange.not() && isDurationChange.not() && isDurationChange.not()) {
+
+        val newSubtasks = updateSubtasks.value
+        val isSubtasksChange = (newSubtasks != subtasks.value)
+
+        Logging.i { "isTimeChange: $isTimeChange, isDurationChange: $isDurationChange, isSubtasksChange: $isSubtasksChange, isDescChange: $isDescChange" }
+        if (isTimeChange.not() && isDurationChange.not() && isSubtasksChange.not() && isDurationChange.not()) {
             return null
         }
-        return Triple(newStartTime, newDuration, newDesc)
+        return TaskEditResult(newStartTime, newDuration, newDesc, newSubtasks)
     }
 
     private fun checkSaveEnabled(
         newStartTime: Long? = null,
         newDuration: Double? = null,
-        newDesc: String? = null
+        newDesc: String? = null,
+        newSubtasks: List<String>? = null
     ): Boolean {
-        Logging.i { "newStartTime: $newStartTime, newDuration: $newDuration, newDesc: $newDesc" }
+        Logging.i { "newStartTime: $newStartTime, newDuration: $newDuration, newDesc: $newDesc, newSubtasks: $newSubtasks" }
         val isTimeChange = if (newStartTime == null) {
             (null != updateStartTime.value && updateStartTime.value != startTime.value)
         } else {
@@ -150,12 +160,19 @@ class PlanTaskEditViewModel : BaseViewModel() {
             (newDuration != ((duration.value?.toDouble() ?: 0.0) / (60 * 60 * 1000L)))
         }
 
+        val isSubtasksChange = if (newSubtasks == null) {
+            (null != updateSubtasks.value && updateSubtasks.value != subtasks.value)
+        } else {
+            (newSubtasks != subtasks.value)
+        }
+        //Logging.i { "subtasks: ${subtasks.value}, newDuration: $newDuration" }
+
         val isDescChange = if (newDesc == null) {
             (null != updateDescription.value && updateDescription.value != description.value)
         } else {
             (newDesc != description.value)
         }
-        Logging.i { "isTimeChange: $isTimeChange, isDurationChange: $isDurationChange, isDescChange: $isDescChange" }
-        return (isTimeChange || isDurationChange || isDescChange)
+        Logging.i { "isTimeChange: $isTimeChange, isDurationChange: $isDurationChange, isSubtasksChange: $isSubtasksChange, isDescChange: $isDescChange" }
+        return (isTimeChange || isDurationChange || isSubtasksChange || isDescChange)
     }
 }

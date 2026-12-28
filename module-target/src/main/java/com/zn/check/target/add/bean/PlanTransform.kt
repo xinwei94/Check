@@ -1,5 +1,6 @@
 package com.zn.check.target.add.bean
 
+import com.zn.check.base.utlis.JsonUtil
 import com.zn.libdatabase.entity.PlanDayDataEntity
 import com.zn.libdatabase.entity.PlanDayTaskEntity
 import com.zn.libdatabase.entity.PlanDayWithTasks
@@ -25,7 +26,8 @@ fun PlanDayTaskEntity.toPlanDayTaskData(toTask: ((Long) -> TargetTaskData)): Pla
         desc = desc,
         isCompleted = isCompleted,
         sortOrder = sortOrder,
-        task = toTask(taskId)
+        task = toTask(taskId),
+        subtasks = subtasks.toSubtaskDataList()
     )
 }
 
@@ -37,6 +39,15 @@ fun PlanDayTaskData.toPlanDayTaskEntity(planDate: LocalDate): PlanDayTaskEntity 
         duration = duration,
         desc = desc,
         isCompleted = isCompleted,
-        sortOrder = sortOrder
+        sortOrder = sortOrder,
+        subtasks = subtasks?.toJson() ?: ""
     )
+}
+
+fun List<SubtaskData>.toJson(): String {
+    return JsonUtil.toJson(this)
+}
+
+fun String.toSubtaskDataList(): List<SubtaskData> {
+    return JsonUtil.fromJsonList(this)
 }

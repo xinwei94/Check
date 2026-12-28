@@ -74,6 +74,7 @@ sealed class PlanAddItem {
         val isRemove: Boolean = false,
         val duration: Long = 0, //耗时(ms)
         val desc: String?,
+        val subtasks: List<SubtaskData>?,
     ) : PlanAddItem() {
 
         override val isDraggable = true
@@ -88,6 +89,7 @@ sealed class PlanAddItem {
                 isRemove,
                 duration,
                 desc,
+                subtasks
             )
         }
 
@@ -97,7 +99,8 @@ sealed class PlanAddItem {
                 data.diffHash,
                 startTime,
                 duration,
-                desc
+                desc,
+                subtasks,
             )
         }
     }

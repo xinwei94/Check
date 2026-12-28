@@ -4,6 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.zn.check.base.viewmodel.BaseViewModel
 import com.zn.check.target.add.bean.PlanDayTaskData
+import com.zn.check.target.add.bean.SubtaskData
 import com.zn.check.target.add.bean.TargetTaskData
 import com.zn.check.target.add.bean.toPlanDayData
 import com.zn.check.target.add.bean.toPlanDayTaskData
@@ -42,6 +43,8 @@ class TargetMainViewModel : BaseViewModel() {
 
     private val planDayRepository =
         RepositoryProvider.planDayRepository
+
+    private var isFromUserClick = false
 
     private val targetTaskCacheMap = ConcurrentHashMap<Long, TargetTaskData>()
 
@@ -108,10 +111,32 @@ class TargetMainViewModel : BaseViewModel() {
         changeDateRange(date)
     }
 
+    /**
+     * 点击任务
+     */
     fun handlePlanTaskClick(planItem: TargetMainPlanItem.NormalPlanTaskItem) = viewModelScope.launch {
         val date = planItem.date
         Logging.i { "date: $date, item: $planItem" }
+        if (planItem.data.subtasks.isNullOrEmpty().not()) {
+            // 有子任务
+            planTasks.value?.map { item ->
+                if (item is TargetMainPlanItem.NormalPlanTaskItem
+                    && item.data.startTime == planItem.data.startTime
+                    && item.data.task.id == planItem.data.task.id
+                ) {
+                    item.copy(isExpandSubtask = item.isExpandSubtask.not())
+                } else {
+                    item
+                }
+            }?.apply {
+                publishTasks(this)
+            }
+            return@launch
+        }
+
+        // 无子任务
         if (date.isAfterToday()) {
+            // 未到期不可选择完成
             return@launch
         }
         var updateTaskData: PlanDayTaskData? = null
@@ -129,12 +154,62 @@ class TargetMainViewModel : BaseViewModel() {
         }
 
         updateTaskData?.let {
+            setFromUserClick()
             planDayRepository.updateTask(it.toPlanDayTaskEntity(date))
         }
         publishTasks(result ?: emptyList())
     }
 
+    /**
+     * 点击子任务
+     */
+    fun handleSubtaskClick(planItem: TargetMainPlanItem.NormalPlanTaskItem, subtask: SubtaskData) = viewModelScope.launch {
+        val date = planItem.date
+        Logging.i { "date: $date, subtask: $subtask" }
+        if (date.isAfterToday()) {
+            return@launch
+        }
+        val subtasks = planItem.data.subtasks?.map { task ->
+            if (task.content == subtask.content) {
+                task.copy(isCompleted = task.isCompleted.not())
+            } else {
+                task
+            }
+        }
+
+        if (subtasks.isNullOrEmpty()) {
+            return@launch
+        }
+        val isCompleted = (subtasks.count { it.isCompleted } == subtasks.size)
+        var updateTaskData: PlanDayTaskData? = null
+        val result = planTasks.value?.map { item ->
+            if (item is TargetMainPlanItem.NormalPlanTaskItem
+                && item.data.startTime == planItem.data.startTime
+                && item.data.task.id == planItem.data.task.id
+            ) {
+                val newData = item.data.copy(isCompleted = isCompleted, subtasks = subtasks)
+                updateTaskData = newData
+                item.copy(data = newData)
+            } else {
+                item
+            }
+        }
+
+        updateTaskData?.let {
+            setFromUserClick()
+            planDayRepository.updateTask(it.toPlanDayTaskEntity(date))
+        }
+        publishTasks(result ?: emptyList())
+    }
+
+
     private fun updatePlanItems(dataList: List<PlanDayTaskEntity>) = viewModelScope.launch {
+        if (checkFromUserClick()) {
+            // 用户点击触发的数据库更新，列表已经主动刷新了，不需要再次刷新
+            Logging.i { "isFromUserClick do nothing" }
+            return@launch
+        }
+
         loadTargetTaskCache()
         val date = dataList.firstOrNull() ?.planDate
         val isBeforeToday = date?.isBeforeToday() == true
@@ -153,6 +228,16 @@ class TargetMainViewModel : BaseViewModel() {
                     progress = getPlanTaskProgress(isBeforeToday, isAfterToday, millis, data))
             }
         publishTasks(items)
+    }
+
+    private fun setFromUserClick() {
+        isFromUserClick = true
+    }
+
+    private fun checkFromUserClick(): Boolean {
+        val result = isFromUserClick
+        isFromUserClick = false
+        return result
     }
 
     private fun publishTasks(items: List<TargetMainPlanItem>) {

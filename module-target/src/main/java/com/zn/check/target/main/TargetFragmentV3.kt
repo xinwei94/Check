@@ -132,7 +132,7 @@ class TargetFragmentV3 : BindingFragment<TargetFragmentMainV2Binding>() {
         }
 
         planListAdapter.apply {
-            register(TargetMainPlanTaskBinder( {} ))
+            register(TargetMainPlanTaskBinder( onItemClick = {}, onSubtaskClick = {_, _ -> } ))
         }
     }
 

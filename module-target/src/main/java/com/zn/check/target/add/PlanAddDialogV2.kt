@@ -198,8 +198,7 @@ class PlanAddDialogV2 : BaseBottomSheetDialogFragment<TargetDialogAddPlanV2Bindi
             register(
                 PlanNormalBinder(
                     onEditClick = { item ->
-                        PlanTaskEditDialog.newInstance(item.startTime, item.duration, item.desc, item.data)
-                            .show(childFragmentManager)
+                        PlanTaskEditDialog.newInstance(item).show(childFragmentManager)
                     },
                     onDurationChangeFinished = { item, duration ->
 //                        val position = listAdapter.currentList.indexOf(item)
@@ -453,7 +452,8 @@ class PlanAddDialogV2 : BaseBottomSheetDialogFragment<TargetDialogAddPlanV2Bindi
             PlanAddItem.NormalPlanItem(
                 data = data,
                 startTime = addNew.startTime,
-                desc = data.desc
+                desc = data.desc,
+                subtasks = null,
             )
         )
         viewModel.replaceItems(items)
@@ -533,7 +533,8 @@ class PlanAddDialogV2 : BaseBottomSheetDialogFragment<TargetDialogAddPlanV2Bindi
         items[position] = PlanAddItem.NormalPlanItem(
             data = taskData,
             startTime = slotTime,
-            desc = taskData.desc
+            desc = taskData.desc,
+            subtasks = null,
         )
         // TargetLargeItem和TargetSmallItem在拖动插入后，在列表后再插入一条内容相同的TargetLargeItem或TargetSmallItem
         val lastTargetIndex = items.indexOfLast {
@@ -968,7 +969,8 @@ class PlanAddDialogV2 : BaseBottomSheetDialogFragment<TargetDialogAddPlanV2Bindi
                     val newStartTime = bundle.getOrNull(PlanTaskEditDialog.RESULT_KEY_NEW_START_TIME) { getLong(it) }
                     val newDuration = bundle.getOrNull(PlanTaskEditDialog.RESULT_KEY_NEW_DURATION) { getLong(it) }
                     val newDesc = bundle.getOrNull(PlanTaskEditDialog.RESULT_KEY_NEW_DESC) { getString(it) ?: "" }
-                    viewModel.handleEditPlanTaskItem(startTime, taskId, newStartTime, newDuration, newDesc)
+                    val newSubtasks = bundle.getOrNull(PlanTaskEditDialog.RESULT_KEY_NEW_SUBTASKS) { getStringArrayList(it) ?: emptyList() }
+                    viewModel.handleEditPlanTaskItem(startTime, taskId, newStartTime, newDuration, newDesc, newSubtasks)
                 }
 
                 isDelete -> {

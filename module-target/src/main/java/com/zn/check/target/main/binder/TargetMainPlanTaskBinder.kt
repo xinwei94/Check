@@ -1,33 +1,47 @@
 package com.zn.check.target.main.binder
 
+import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.isVisible
 import com.drakeet.multitype.ItemViewBinder
 import com.zn.check.base.widget.BindingViewHolder
 import com.zn.check.target.add.bean.PlanDayTaskData
+import com.zn.check.target.add.bean.SubtaskData
 import com.zn.check.target.add.create.vm.TargetResourceFactory
 import com.zn.check.target.databinding.TargetItemMainPlanTaskBinding
+import com.zn.check.target.databinding.TargetItemMainSubtaskBinding
 import com.zn.check.target.main.bean.TargetMainPlanItem
 import com.zn.check.target.utils.longToTimeStr
+import com.zn.libcommont.AppContext
 import com.zn.libcommont.drawable.DrawableBuilder
 import com.zn.libcommont.ext.click
 import com.zn.libcommont.ext.color
+import com.zn.libcommont.ext.dp
 import com.zn.libcommont.ext.dpf
 import com.zn.libcommont.ext.isAfterToday
 import com.zn.libcommont.ext.isBeforeToday
 import com.zn.libcommont.ext.showIfText
 import com.zn.libcommont.ext.string
 import com.zn.libcommont.log.Logging
+import com.zn.libcommont.utils.ScreenUtils
 import java.text.DecimalFormat
 
 class TargetMainPlanTaskBinder(
-    val onItemClick: (TargetMainPlanItem.NormalPlanTaskItem) -> Unit
+    val onItemClick: (TargetMainPlanItem.NormalPlanTaskItem) -> Unit,
+    val onSubtaskClick: (TargetMainPlanItem.NormalPlanTaskItem, SubtaskData) -> Unit,
 ) : ItemViewBinder<TargetMainPlanItem.NormalPlanTaskItem, BindingViewHolder<TargetItemMainPlanTaskBinding>>() {
+
+    private val subtaskMaxTextWidth: Int by lazy {
+        ScreenUtils.widthPx(AppContext.get()) - (97 + 4 + 16 + 14 + 16 + 16).dp
+    }
+
     override fun onBindViewHolder(
         holder: BindingViewHolder<TargetItemMainPlanTaskBinding>,
         item: TargetMainPlanItem.NormalPlanTaskItem
@@ -38,27 +52,35 @@ class TargetMainPlanTaskBinder(
         tvDesc.showIfText(getDescText(data))
 
         ivIcon.setImageResource(TargetResourceFactory.getIconResId(data.task.iconId))
-//        ivIcon.imageTintList = ContextCompat.getColorStateList(
-//            holder.itemView.context,
-//            com.zn.check.base.R.color.base_color_white
-//        )
 
+        val isAfterToday = item.date.isAfterToday()
         btnDone.apply {
             setImageResource(
-                if (data.isCompleted) com.zn.check.base.R.drawable.base_svg_check_circle
-                else com.zn.check.base.R.drawable.base_svg_circle
+                when {
+                    item.isExpandSubtask -> com.zn.check.base.R.drawable.base_svg_ui_keyboard_control_key
+                    data.isCompleted -> com.zn.check.base.R.drawable.base_svg_check_circle
+                    else -> com.zn.check.base.R.drawable.base_svg_circle
+                }
             )
-            isVisible = item.date.isAfterToday().not()
+            isVisible = isAfterToday.not()
         }
 
-//        viewColor.background = DrawableBuilder()
-//            .solidColor(com.zn.check.base.R.color.base_progress_gray_10.color())
-//            .stroke(1.dp, itemColorResId.color())
-//            .cornerRadius(27.dpf)
-//            .build()
+        val subtaskCount = (data.subtasks?.size ?: 0)
+        val subtaskCompletedCount = data.subtasks?.count { it.isCompleted } ?: 0
+        tvSubtaskCount.apply {
+            text = "${subtaskCount - subtaskCompletedCount}"
+            isVisible = data.isCompleted.not()
+                    && isAfterToday.not()
+                    && subtaskCount > 0
+                    && item.isExpandSubtask.not()
+        }
+        viewSubtasksLine.isVisible = item.isExpandSubtask
 
         setItemColorForDate(item)
 
+        layoutSubtasks.addSubtasks(data.subtasks, item.isExpandSubtask, data.task.colorId) { subtaskData ->
+            onSubtaskClick(item, subtaskData)
+        }
 
         root.click {
             onItemClick(item)
@@ -73,6 +95,7 @@ class TargetMainPlanTaskBinder(
             btnDone.context,
             itemColorResId
         )
+        tvSubtaskCount.setTextColor(itemColorResId.color())
 
         when {
             date.isBeforeToday() || data.isCompleted -> {
@@ -101,18 +124,6 @@ class TargetMainPlanTaskBinder(
 
             else -> {
                 val itemColor = itemColorResId.color()
-//                val millis = LocalDate.now().millisUntilNow() //从今天零点到当前时间的毫秒数
-//                val startTime = data.startTime
-//                val duration = data.duration.coerceAtLeast(5 * 60 * 1000L)
-//                val progress = when {
-//                    (startTime > millis) -> 0f //未开始
-//                    ((startTime + duration) < millis) -> 1f //已超时
-//                    else -> {
-//                        // 任务中
-//                        (millis - startTime) / duration.toFloat()
-//                    }
-//                }
-//                Logging.i { "progress: $progress, startTime: ${startTime.toFloat() / (60 * 60 * 1000L)}, duration: ${duration.toFloat() / (60 * 60 * 1000L)}, millis: ${millis.toFloat() / (60 * 60 * 1000L)}" }
                 Logging.i { "progress: ${item.progress}, name: ${data.task.name}" }
 
                 val colorList = getProgressColorList(item.progress, itemColor)
@@ -134,6 +145,65 @@ class TargetMainPlanTaskBinder(
                     ivIcon.context,
                     if (item.progress <= 0.75f) itemColorResId else com.zn.check.base.R.color.base_color_white,
                 )
+            }
+        }
+    }
+
+    private fun LinearLayout.addSubtasks(
+        subtasks: List<SubtaskData>?,
+        isExpandSubtask: Boolean,
+        colorId: Int,
+        clickItem: (SubtaskData) -> Unit
+    ) {
+        removeAllViews()
+        val size = subtasks?.size ?: 0
+        if (size <= 0 || isExpandSubtask.not()) return
+
+        val itemColorResId = TargetResourceFactory.getColorResId(colorId)
+        subtasks?.forEachIndexed { index, data ->
+            addView(
+                createSubtaskItemView(context, this, data, itemColorResId, index == (size - 1)) {
+                    clickItem(it)
+                }
+            )
+        }
+    }
+
+    private fun createSubtaskItemView(
+        context: Context,
+        parent: ViewGroup,
+        subtask: SubtaskData,
+        colorResId: Int,
+        isLastItem: Boolean,
+        clickItem: (SubtaskData) -> Unit
+    ): View {
+        val binding = TargetItemMainSubtaskBinding.inflate(
+            LayoutInflater.from(context),
+            parent,
+            false
+        )
+
+        with(binding.tvName) {
+            text = subtask.content
+            maxWidth = subtaskMaxTextWidth
+        }
+        with(binding.btnSubtaskDone) {
+            isVisible = subtask.isCompleted
+            imageTintList = ContextCompat.getColorStateList(
+                binding.btnSubtaskDone.context,
+                colorResId,
+            )
+        }
+
+        binding.viewPoint.background = DrawableBuilder()
+            .solidColor(com.zn.check.base.R.color.base_progress_gray_20.color())
+            .cornerRadius(2.dpf)
+            .build()
+        binding.viewLineBottom.isVisible = isLastItem.not()
+
+        return binding.root.apply {
+            click {
+                clickItem(subtask)
             }
         }
     }

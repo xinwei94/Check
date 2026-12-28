@@ -39,7 +39,10 @@ data class PlanDayTaskEntity(
     val desc: String,
 
     val isCompleted: Boolean = false,
-    val sortOrder: Int = 0
+    val sortOrder: Int = 0,
+
+    // 子任务(Json)
+    val subtasks: String
 )
 
 data class PlanDayWithTasks(

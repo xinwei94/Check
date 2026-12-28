@@ -13,6 +13,7 @@ sealed class TargetMainPlanItem {
         val date: LocalDate,
         val data: PlanDayTaskData,
         val progress: Float, //时间进度(0:未到开始时间; 1:已超时; 0~1:任务中进度，随当前时间变化)
+        val isExpandSubtask: Boolean = false, //是否展开显示子任务
     ): TargetMainPlanItem() {
 
         val diffHash: Int by lazy {
@@ -26,7 +27,9 @@ sealed class TargetMainPlanItem {
                 data.task.desc,
                 data.task.iconId,
                 data.task.colorId,
+                data.subtasks,
                 progress,
+                isExpandSubtask,
             )
         }
     }

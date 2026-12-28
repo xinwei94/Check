@@ -67,7 +67,7 @@ class PlanSubtaskDialog : BaseBottomSheetDialogFragment<TargetDialogPlanSubtaskB
 
     override fun draggable() = true
 
-    override fun heightRatio() = 0.85f
+    override fun heightRatio() = 0.5f
 
     override fun initView() {
         super.initView()
@@ -92,7 +92,7 @@ class PlanSubtaskDialog : BaseBottomSheetDialogFragment<TargetDialogPlanSubtaskB
         parentFragmentManager.setFragmentResult(
             REQUEST_KEY,
             bundleOf(
-                KEY_ITEM_LIST to result
+                RESULT_KEY_SUBTASK_LIST to result
             )
         )
     }

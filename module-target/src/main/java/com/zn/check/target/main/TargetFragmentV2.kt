@@ -230,9 +230,14 @@ class TargetFragmentV2 : BindingFragment<TargetFragmentMainV2Binding>() {
         }
 
         planListAdapter.apply {
-            register(TargetMainPlanTaskBinder {
-                viewModel.handlePlanTaskClick(it)
-            })
+            register(TargetMainPlanTaskBinder(
+                onItemClick = { item ->
+                    viewModel.handlePlanTaskClick(item)
+                },
+                onSubtaskClick = { item, subtask ->
+                    viewModel.handleSubtaskClick(item, subtask)
+                }
+            ))
         }
     }
 

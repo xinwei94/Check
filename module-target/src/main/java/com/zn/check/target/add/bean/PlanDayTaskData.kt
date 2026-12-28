@@ -24,5 +24,10 @@ data class PlanDayTaskData(
     /**
      * 显示顺序
      */
-    val sortOrder: Int = 0
+    val sortOrder: Int = 0,
+
+    /**
+     * 子任务
+     */
+    val subtasks: List<SubtaskData>? = null,
 )
