@@ -26,6 +26,7 @@ import com.zn.libdatabase.RepositoryProvider
 import com.zn.libdatabase.entity.PlanDayDataEntity
 import com.zn.libdatabase.entity.PlanDayTaskEntity
 import com.zn.libdatabase.entity.PlanDayTaskStatistics
+import com.zn.libdatabase.entity.TaskCompletionResult
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.DayOfWeek
@@ -112,9 +113,12 @@ class PlanAddViewModelV2 : BaseViewModel() {
         // 已有任务
         val (planItems, isCache) = queryPlanItemsWithCache(date, targetTaskMap)
 
+        // 推荐的未完成任务
+        val recommendItems = queryRecommendItems(date, targetTaskMap)
+
         // 时间线
         val placeholderItems = createPlaceholderItems()
-        list.addAll(mergeAndSortItems(planItems, placeholderItems))
+        list.addAll(mergeAndSortItems(planItems, recommendItems, placeholderItems))
 
         // 待选任务列表
         list.addAll(targetTasks.toTargetItems())
@@ -176,6 +180,9 @@ class PlanAddViewModelV2 : BaseViewModel() {
         savePlanItemsHash(selectedDate.value, finalList, true)
     }
 
+    /**
+     * 更新滑动修改时长
+     */
     fun handleDurationChangeFinished(item: PlanAddItem.NormalPlanItem, duration: Long) {
         Logging.i { "duration: $duration" }
         val items = itemList.value ?: return
@@ -227,6 +234,40 @@ class PlanAddViewModelV2 : BaseViewModel() {
         publishItems(list)
         // 缓存修改后任务Hash值
         savePlanItemsHash(selectedDate.value, list, true)
+    }
+
+    /**
+     * 添加推荐
+     */
+    fun handleAddRecommendItem(item: PlanAddItem.RecommendPlanItem) {
+        Logging.i { "item: $item" }
+        val items = itemList.value ?: return
+        val list = items.map {
+            if (it is PlanAddItem.RecommendPlanItem
+                && it.startTime == item.startTime
+                && it.data.id == item.data.id) {
+                it.toNormalPlanItem()
+            } else {
+                it
+            }
+        }
+        publishItems(list)
+        // 缓存修改后任务Hash值
+        savePlanItemsHash(selectedDate.value, list, true)
+    }
+
+    /**
+     * 移除推荐
+     */
+    fun handleRemoveRecommendItem(item: PlanAddItem.RecommendPlanItem) {
+        Logging.i { "item: $item" }
+        val items = itemList.value ?: return
+        val list = items.filter {
+            (it is PlanAddItem.RecommendPlanItem
+                    && it.startTime == item.startTime
+                    && it.data.id == item.data.id).not()
+        }
+        publishItems(list)
     }
 
     /**
@@ -308,7 +349,7 @@ class PlanAddViewModelV2 : BaseViewModel() {
             startTime = startTime,
             duration = duration,
             desc = desc ?: "",
-            isCompleted = subtasks?.count { it.isCompleted } == (subtasks?.size ?: 0),
+            isCompleted = subtasks.isNullOrEmpty().not() && subtasks?.count { it.isCompleted } == (subtasks?.size ?: 0),
             subtasks = subtasks?.toJson() ?: ""
         )
     }
@@ -383,6 +424,26 @@ class PlanAddViewModelV2 : BaseViewModel() {
         }
     }
 
+    private fun TaskCompletionResult.toRecommendPlanItem(task: TargetTaskData): PlanAddItem.RecommendPlanItem {
+        return PlanAddItem.RecommendPlanItem(
+            data = task,
+            startTime = task.startTime,
+            completedCount = completedCount,
+            requiredCount = requiredCount,
+            futurePlannedCount = futurePlannedCount
+        )
+    }
+
+    private fun PlanAddItem.RecommendPlanItem.toNormalPlanItem(): PlanAddItem.NormalPlanItem {
+        return PlanAddItem.NormalPlanItem(
+            data = data,
+            startTime = startTime,
+            duration = data.duration,
+            desc = data.desc,
+            subtasks = null
+        )
+    }
+
     private suspend fun queryTargetTasks(): List<TargetTaskData> {
         val list = taskRepository.queryTasks()
         Logging.i { "list: ${list.size}" }
@@ -413,6 +474,27 @@ class PlanAddViewModelV2 : BaseViewModel() {
         }
         val tasks = queryPlanTasksByDate(date, taskMap).toNormalPlanItems()
         return tasks to false
+    }
+
+    /**
+     * 推荐的未完成任务
+     */
+    private suspend fun queryRecommendItems(date: LocalDate, taskMap: Map<Long, TargetTaskData>): List<PlanAddItem.RecommendPlanItem> {
+        val startDate = date.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)) //获取当前日期所在星期的周一日期（如果今天就是周一，则返回今天）
+        val endDate = date.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY))
+        val todayDate = LocalDate.now()
+        Logging.i { "date: $date, todayDate: $todayDate, [$startDate - $endDate]" }
+
+        // 筛选出本周完成或规划次数还不够的任务
+        val result = planDayRepository.getIncompleteTasksByWeek(startDate, endDate, todayDate)
+        Logging.i { "result: $result" }
+
+        return result.mapNotNull {
+            val task = taskMap[it.taskId]
+            if (task != null) {
+                it.toRecommendPlanItem(task)
+            } else null
+        }
     }
 
     /**
@@ -450,12 +532,17 @@ class PlanAddViewModelV2 : BaseViewModel() {
      */
     private fun mergeAndSortItems(
         planItems: List<PlanAddItem>,
+        recommendItems: List<PlanAddItem>,
         placeholderItems: List<PlanAddItem>
     ): List<PlanAddItem> {
-        return (planItems + placeholderItems).sortedWith(
+        return (planItems + recommendItems + placeholderItems).sortedWith(
             compareBy<PlanAddItem> { it.startTime }
                 .thenBy { item ->
-                    if (item is PlanAddItem.NormalPlanItem) 1 else 0
+                    when (item) {
+                        is PlanAddItem.NormalPlanItem -> 2
+                        is PlanAddItem.RecommendPlanItem -> 1
+                        else -> 0
+                    }
                 }
         )
     }

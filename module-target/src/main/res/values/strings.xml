@@ -25,6 +25,7 @@
     <string name="target_dialog_plan_plan_empty">Not Plan</string>
     <string name="target_dialog_plan_duration_none">None</string>
     <string name="target_dialog_plan_add_tips">Added %1$s</string>
+    <string name="target_dialog_plan_remaining_count">%1$d/%2$d</string>
 
     <string name="target_day_before_yesterday">The day before yesterday</string>
     <string name="target_day_yesterday">Yesterday</string>
@@ -43,6 +44,7 @@
 
     <string name="target_type_once">Once</string>
     <string name="target_type_day">Day</string>
+    <string name="target_type_weekday">Weekday</string>
     <string name="target_type_week">Week</string>
     <string name="target_type_month">Month</string>
     <string name="target_type_quarter">Quarter</string>

@@ -14,5 +14,7 @@ fun getDefaultTargetTask() = TargetTaskData(
     type = TargetTaskType.ONCE,
     times = 0,
     startTime = 0,
-    duration = 0
+    duration = 0,
+    createTime = 0L,
+    updateTime = 0L
 )

@@ -74,6 +74,10 @@ class TargetMainPlanTaskBinder(
                     && subtaskCount > 0
                     && item.isExpandSubtask.not()
         }
+        tvSubtaskTotal.apply {
+            text = "$subtaskCount"
+            isVisible = subtaskCount > 0 && data.isCompleted && item.isExpandSubtask.not()
+        }
         viewSubtasksLine.isVisible = item.isExpandSubtask
 
         setItemColorForDate(item)
@@ -91,11 +95,13 @@ class TargetMainPlanTaskBinder(
         val date = item.date
         val data = item.data
         val itemColorResId = TargetResourceFactory.getColorResId(data.task.colorId)
+        val itemColor = itemColorResId.color()
         btnDone.imageTintList = ContextCompat.getColorStateList(
             btnDone.context,
             itemColorResId
         )
-        tvSubtaskCount.setTextColor(itemColorResId.color())
+        tvSubtaskCount.setTextColor(itemColor)
+        tvSubtaskTotal.setTextColor(itemColor)
 
         when {
             date.isBeforeToday() || data.isCompleted -> {
@@ -104,7 +110,7 @@ class TargetMainPlanTaskBinder(
                     com.zn.check.base.R.color.base_color_white,
                 )
                 viewColor.background = DrawableBuilder()
-                    .solidColor(itemColorResId.color())
+                    .solidColor(itemColor)
                     .cornerRadius(27.dpf)
                     .build()
                 viewProgress.isVisible = false
@@ -123,7 +129,6 @@ class TargetMainPlanTaskBinder(
             }
 
             else -> {
-                val itemColor = itemColorResId.color()
                 Logging.i { "progress: ${item.progress}, name: ${data.task.name}" }
 
                 val colorList = getProgressColorList(item.progress, itemColor)
@@ -137,7 +142,7 @@ class TargetMainPlanTaskBinder(
                 viewColor.background = DrawableBuilder()
                     .solidColor(
                         if (item.progress < 1f) com.zn.check.base.R.color.base_progress_gray_10.color()
-                        else itemColorResId.color())
+                        else itemColor)
                     .cornerRadius(27.dpf)
                     .build()
 

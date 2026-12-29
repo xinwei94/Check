@@ -106,6 +106,20 @@
         tools:textColor="@color/base_color_main"
         tools:text="3"/>
 
+    <TextView
+        android:id="@+id/tv_subtask_total"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="9sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintBottom_toBottomOf="@+id/btn_done"
+        app:layout_constraintStart_toEndOf="@+id/btn_done"
+        tools:textColor="@color/base_color_main"
+        tools:visibility="visible"
+        tools:text="3"/>
+
     <!-- 子任务-->
     <LinearLayout
         android:id="@+id/layout_subtasks"

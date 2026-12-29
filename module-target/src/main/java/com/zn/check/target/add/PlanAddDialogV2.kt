@@ -28,6 +28,7 @@ import com.zn.check.target.add.bean.TargetTaskData
 import com.zn.check.target.add.binder.PlanAddNewBinder
 import com.zn.check.target.add.binder.PlanNormalBinder
 import com.zn.check.target.add.binder.PlanPlaceholderBinder
+import com.zn.check.target.add.binder.PlanRecommendBinder
 import com.zn.check.target.add.binder.PlanTargetLargeBinder
 import com.zn.check.target.add.binder.PlanTargetSmallBinder
 import com.zn.check.target.add.binder.PlanTargetCreateBinder
@@ -208,6 +209,14 @@ class PlanAddDialogV2 : BaseBottomSheetDialogFragment<TargetDialogAddPlanV2Bindi
                         viewModel.handleDurationChangeFinished(item, duration)
                     })
             )
+            register(PlanRecommendBinder(
+                onAddClick = { item ->
+                    viewModel.handleAddRecommendItem(item)
+                },
+                onRemoveClick = { item ->
+                    viewModel.handleRemoveRecommendItem(item)
+                }
+            ))
             register(PlanPlaceholderBinder())
             register(PlanTargetCreateBinder {
                 TargetCreateDialog().show(childFragmentManager)

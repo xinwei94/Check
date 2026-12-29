@@ -11,6 +11,7 @@ import com.zn.libdatabase.entity.PlanDayDataEntity
 import com.zn.libdatabase.entity.PlanDayTaskEntity
 import com.zn.libdatabase.entity.PlanDayTaskStatistics
 import com.zn.libdatabase.entity.PlanDayWithTasks
+import com.zn.libdatabase.entity.TaskCompletionResult
 import kotlinx.coroutines.flow.Flow
 import java.time.LocalDate
 
@@ -132,4 +133,60 @@ interface PlanDayDao {
         startDate: LocalDate,
         endDate: LocalDate
     ): Flow<List<PlanDayTaskStatistics>>
+
+
+
+
+    @Query("""
+       SELECT
+        t.id AS taskId,
+        t.name AS name,
+        t.type AS type,
+        t.times AS times,
+
+        -- 今天之前已经完成的次数：统计 startDate <= planDate < todayDate 且 isCompleted = 1 的次数
+        SUM(
+            CASE
+                WHEN p.planDate < :todayDate
+                    AND p.isCompleted = 1
+                THEN 1
+                ELSE 0
+            END
+        ) AS completedCount,
+
+        -- 本周目标完成次数
+        CASE
+            WHEN t.type = 2 THEN 7 * t.times
+            WHEN t.type = 3 THEN t.times
+            WHEN t.type = 4 THEN t.times
+            ELSE 0
+        END AS requiredCount,
+
+        -- 今天及以后已经规划的次数：统计 todayDate <= planDate <= endDate 的计划次数，不区分 isCompleted
+        SUM(
+            CASE
+                WHEN p.planDate >= :todayDate
+                    AND p.planDate <= :endDate
+                THEN 1
+                ELSE 0
+            END
+        ) AS futurePlannedCount
+
+    FROM target_task AS t
+
+    LEFT JOIN plan_day_task AS p
+        ON t.id = p.taskId
+        AND p.planDate BETWEEN :startDate AND :endDate
+
+    WHERE t.type IN (2, 3, 4)
+    GROUP BY t.id
+
+    HAVING completedCount + futurePlannedCount < requiredCount
+    ORDER BY t.id
+""")
+    suspend fun getIncompleteTasksByWeek(
+        startDate: LocalDate,
+        endDate: LocalDate,
+        todayDate: LocalDate
+    ): List<TaskCompletionResult>
 }

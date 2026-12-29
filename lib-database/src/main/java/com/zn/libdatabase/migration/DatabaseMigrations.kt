@@ -69,7 +69,9 @@ object DatabaseMigrations {
                     type INTEGER NOT NULL,
                     times INTEGER NOT NULL,
                     startTime INTEGER NOT NULL,
-                    duration INTEGER NOT NULL
+                    duration INTEGER NOT NULL,
+                    createTime INTEGER NOT NULL,
+                    updateTime INTEGER NOT NULL
                 )
                 """.trimIndent()
             )

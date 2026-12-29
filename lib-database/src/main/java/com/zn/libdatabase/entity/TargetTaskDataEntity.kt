@@ -32,5 +32,11 @@ data class TargetTaskDataEntity(
 
     // 默认耗时（实际耗时放在 PlanDayTaskEntity.duration）
     val duration: Long,
+
+    // 创建时间
+    val createTime: Long,
+
+    // 更新时间
+    val updateTime: Long,
 )
 

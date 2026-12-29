@@ -63,6 +63,28 @@ sealed class PlanAddItem {
     }
 
     /**
+     * 推荐的未完成计划条目
+     */
+    data class RecommendPlanItem(
+        val data: TargetTaskData,
+        override val startTime: Long,
+        val completedCount: Int,    // 今天之前已经完成的次数
+        val requiredCount: Int,     // 本周目标完成次数
+        val futurePlannedCount: Int // 今天及以后已经规划的次数
+    ) : PlanAddItem() {
+
+        val diffHash: Int by lazy {
+            Objects.hash(
+                data.diffHash,
+                startTime,
+                completedCount,
+                requiredCount,
+                futurePlannedCount
+            )
+        }
+    }
+
+    /**
      * 已添加的计划条目
      */
     data class NormalPlanItem(

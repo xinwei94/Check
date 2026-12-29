@@ -12,7 +12,9 @@ fun TargetTaskData.toTargetTaskDataEntity(): TargetTaskDataEntity {
         type = type.typeId,
         times = times,
         startTime = startTime,
-        duration = duration
+        duration = duration,
+        createTime = createTime,
+        updateTime = updateTime,
     )
 }
 
@@ -26,6 +28,8 @@ fun TargetTaskDataEntity.toTargetTaskData(): TargetTaskData {
         type = TargetTaskType.from(type) ?: TargetTaskType.ONCE,
         times = times,
         startTime = startTime,
-        duration = duration
+        duration = duration,
+        createTime = createTime,
+        updateTime = updateTime,
     )
 }

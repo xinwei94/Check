@@ -95,4 +95,14 @@ class PlanDayRepository {
     ): Flow<List<PlanDayTaskStatistics>> {
         return planDayDao.observeTaskStatistics(startDate, endDate)
     }
+
+    /**
+     * 筛选出本周完成或规划次数还不够的任务
+     * 包含TaskType=2,3,4 (每天/工作日/每周)
+     */
+    suspend fun getIncompleteTasksByWeek(
+        startDate: LocalDate,
+        endDate: LocalDate,
+        todayDate: LocalDate
+    ) = planDayDao.getIncompleteTasksByWeek(startDate, endDate, todayDate)
 }

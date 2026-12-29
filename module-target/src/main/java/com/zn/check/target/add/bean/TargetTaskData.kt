@@ -49,6 +49,16 @@ data class TargetTaskData(
      */
     val duration: Long,
 
+    /**
+     * 创建时间
+     */
+    val createTime: Long,
+
+    /**
+     * 更新时间
+     */
+    val updateTime: Long,
+
 ): Parcelable {
 
     @IgnoredOnParcel
@@ -63,6 +73,8 @@ data class TargetTaskData(
             times,
             startTime,
             duration,
+            createTime,
+            updateTime,
         )
     }
 }

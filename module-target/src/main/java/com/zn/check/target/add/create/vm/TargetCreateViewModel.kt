@@ -41,6 +41,7 @@ class TargetCreateViewModel : BaseViewModel() {
                 return@launch
             }
 
+            val time = System.currentTimeMillis()
             val task = TargetTaskData(
                 id = 0,
                 name = name,
@@ -50,7 +51,9 @@ class TargetCreateViewModel : BaseViewModel() {
                 type = type,
                 times = times ?: 1,
                 startTime = 0L,
-                duration = 0L
+                duration = 0L,
+                createTime = time,
+                updateTime = time,
             )
             val result = repository.insert(task.toTargetTaskDataEntity())
             Logging.i { "result: $result" }
