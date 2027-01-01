@@ -3,4 +3,6 @@
     <item name="target_time_resize_active" type="id" />
     <item name="target_time_resize_start_x" type="id" />
     <item name="target_time_resize_start_width" type="id" />
+
+    <item name="target_tag_breathing_anim" type="id" />
 </resources>

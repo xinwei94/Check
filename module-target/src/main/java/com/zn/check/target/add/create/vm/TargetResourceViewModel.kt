@@ -40,6 +40,20 @@ class TargetResourceViewModel : BaseViewModel() {
         }
     }
 
+    fun setSelected(colorSelectId: Int, iconSelectId: Int) {
+        val colors = colorList.value
+        val colorSelect = colors?.findLast { it.id == colorSelectId } ?: colors?.firstOrNull()
+        colorSelect?.let {
+            setSelectColor(it)
+        }
+
+        val icons = iconList.value
+        val iconSelect = icons?.findLast { it.id == iconSelectId } ?: icons?.firstOrNull()
+        iconSelect?.let {
+            setSelectIcon(it)
+        }
+    }
+
     fun loadIcon() {
         Logging.i { "loadIcon" }
         iconList.postValue(iconList.value)

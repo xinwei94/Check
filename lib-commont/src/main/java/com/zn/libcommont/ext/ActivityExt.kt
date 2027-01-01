@@ -26,7 +26,24 @@ fun FragmentActivity.finishWithResult() {
 }
 
 fun Activity.getStatusBarHeight(): Int {
-    return ViewCompat.getRootWindowInsets(window.decorView)
-        ?.getInsets(WindowInsetsCompat.Type.statusBars())
-        ?.top ?: 0
+    // 优先通过 WindowInsets 获取
+    val insets = ViewCompat.getRootWindowInsets(window.decorView)
+    val height = insets?.getInsets(
+        WindowInsetsCompat.Type.statusBars()
+    )?.top ?: 0
+
+    if (height > 0) return height
+
+    // 兜底：通过系统资源获取
+    val resourceId = resources.getIdentifier(
+        "status_bar_height",
+        "dimen",
+        "android"
+    )
+
+    return if (resourceId > 0) {
+        resources.getDimensionPixelSize(resourceId)
+    } else {
+        0
+    }
 }

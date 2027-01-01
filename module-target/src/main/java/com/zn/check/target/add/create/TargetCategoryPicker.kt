@@ -90,8 +90,19 @@ class TargetCategoryPicker @JvmOverloads constructor(
         }
     }
 
-    private fun dispatchSelection(item: TargetTaskType) {
-        if (lastDispatchedCategoryId == item.typeId) return
+    fun setSelectedId(selectedId: Int) {
+        val items = wheelAdapter.items
+        if (items.isEmpty()) return
+        val position = items.indexOfFirst { it.typeId == selectedId }.takeIf { it >= 0 } ?: 0
+        wheelLayout.scrollToPosition(position)
+        post {
+            wheelAdapter.setSelectedPosition(position)
+            dispatchSelection(items[position], force = true)
+        }
+    }
+
+    private fun dispatchSelection(item: TargetTaskType, force: Boolean = false) {
+        if (lastDispatchedCategoryId == item.typeId && force.not()) return
         lastDispatchedCategoryId = item.typeId
         onCategorySelected?.invoke(item)
     }

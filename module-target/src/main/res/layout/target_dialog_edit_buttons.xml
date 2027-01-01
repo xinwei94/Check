@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/btn_delete"
+        android:layout_width="@dimen/base_main_tab_height"
+        android:layout_height="@dimen/base_main_tab_height"
+        android:clickable="true"
+        android:focusable="true"
+        android:stateListAnimator="@animator/target_add_button_state"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="16dp"
+        app:cardBackgroundColor="@color/base_color_white_85"
+        app:cardCornerRadius="26dp"
+        app:cardElevation="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/iv_delete"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/base_svg_ui_delete"
+                app:tint="@color/base_color_waring" />
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/btn_confirm"
+        android:layout_width="@dimen/base_main_tab_height"
+        android:layout_height="@dimen/base_main_tab_height"
+        android:clickable="true"
+        android:focusable="true"
+        android:stateListAnimator="@animator/target_add_button_state"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="16dp"
+        app:cardBackgroundColor="@color/base_color_white_85"
+        app:cardCornerRadius="26dp"
+        app:cardElevation="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/iv_confirm"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/base_svg_ui_check"
+                app:tint="@color/base_color_waring" />
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/btn_close"
+        android:layout_width="@dimen/base_main_tab_height"
+        android:layout_height="@dimen/base_main_tab_height"
+        android:clickable="true"
+        android:focusable="true"
+        android:stateListAnimator="@animator/target_add_button_state"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="16dp"
+        app:cardBackgroundColor="@color/base_color_white_85"
+        app:cardCornerRadius="26dp"
+        app:cardElevation="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/iv_close"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/base_svg_ui_close"
+                app:tint="@color/base_color_text" />
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+</LinearLayout>

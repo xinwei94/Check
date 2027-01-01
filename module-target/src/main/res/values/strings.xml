@@ -40,7 +40,10 @@
     <string name="target_create_task">Create target task</string>
     <string name="target_create_icon">Icon</string>
     <string name="target_create_color">Color</string>
-    <string name="target_create_type_times">%1$d times a %2$s</string>
+    <string name="target_create_type_item">Type</string>
+    <string name="target_create_type_times_toast">%1$d times a %2$s</string>
+    <string name="target_create_start_time_item">Start time</string>
+    <string name="target_create_type_times">%1$d/%2$s</string>
 
     <string name="target_type_once">Once</string>
     <string name="target_type_day">Day</string>
@@ -65,6 +68,10 @@
     <string name="target_plan_task_edit_duration">Duration</string>
     <string name="target_plan_task_edit_desc_hint">Description</string>
     <string name="target_plan_task_edit_add_subtask">Add subtask</string>
+
+    <string name="target_task_manage_title">Task Manage</string>
+    <string name="target_task_manage_desc_type">%1$d/%2$s</string>
+    <string name="target_task_manage_empty">Nothing, go create a task</string>
 
     <string-array name="target_weekdays">
         <item>Mon</item>

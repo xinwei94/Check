@@ -13,6 +13,10 @@
             android:name=".edit.TargetEditActivity"
             android:theme="@style/Theme.Check"/>
 
+        <activity
+            android:name=".manage.TargetTaskManageActivity"
+            android:theme="@style/Theme.Check"/>
+
     </application>
 
 </manifest>

@@ -16,7 +16,7 @@ class TargetTypeViewModel : BaseViewModel() {
 
     val infoList = MutableLiveData<List<TargetTaskType>>()
 
-    var selectedType = MutableLiveData(TargetTaskType.ONCE)
+    var selectedType = MutableLiveData<TargetTaskType>()
 
     val times = MutableLiveData<Int?>()
 
@@ -28,8 +28,12 @@ class TargetTypeViewModel : BaseViewModel() {
         selectedType.postValue(type)
     }
 
+    fun getSelectedType(): TargetTaskType {
+        return selectedType.value ?: TargetTaskType.ONCE
+    }
+
     fun getSelectedTypeId(): Int {
-        return selectedType.value?.typeId ?: TargetTaskType.ONCE.typeId
+        return getSelectedType().typeId
     }
 
     fun getSelectedTypeName(): String {
@@ -38,5 +42,9 @@ class TargetTypeViewModel : BaseViewModel() {
 
     fun setTimes(times: Int?) {
         this.times.postValue(times)
+    }
+
+    fun getSelectedTimes(): Int {
+        return times.value ?: TIMES_DEFAULT
     }
 }

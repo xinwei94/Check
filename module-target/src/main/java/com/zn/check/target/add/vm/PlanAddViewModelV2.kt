@@ -388,6 +388,19 @@ class PlanAddViewModelV2 : BaseViewModel() {
                         result.add(item)
                     }
                 }
+            } else if (item is PlanAddItem.RecommendPlanItem) {
+                // 相同时间不重复显示
+                if (lastShowTime == item.startTime && item.isShowTime) {
+                    Logging.d { "recommend name: ${item.data.name}, isShowTime = false" }
+                    isShowTime = false
+                    result.add(item.copy(isShowTime = false))
+                } else if (lastShowTime != item.startTime && item.isShowTime.not()) {
+                    Logging.d { "recommend name: ${item.data.name}, isShowTime = true" }
+                    isShowTime = true
+                    result.add(item.copy(isShowTime = true))
+                } else {
+                    result.add(item)
+                }
             } else {
                 result.add(item)
             }
@@ -438,6 +451,7 @@ class PlanAddViewModelV2 : BaseViewModel() {
         return PlanAddItem.NormalPlanItem(
             data = data,
             startTime = startTime,
+            isShowTime = isShowTime,
             duration = data.duration,
             desc = data.desc,
             subtasks = null

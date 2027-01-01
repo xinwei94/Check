@@ -39,6 +39,7 @@ import com.zn.check.target.main.binder.CalendarDayBinder
 import com.zn.check.target.main.binder.TargetMainPlanTaskBinder
 import com.zn.check.target.main.vm.TargetMainViewModel
 import com.zn.check.target.main.vm.TimerViewModel
+import com.zn.check.target.manage.TargetTaskManageActivity
 import com.zn.check.target.utils.bindData
 import com.zn.check.target.utils.bindEmptyData
 import com.zn.libcommont.drawable.DrawableBuilder
@@ -53,6 +54,7 @@ import com.zn.libcommont.ext.isToday
 import com.zn.libcommont.ext.moveLeftRotate
 import com.zn.libcommont.ext.moveRightRotate
 import com.zn.libcommont.ext.padding
+import com.zn.libcommont.ext.startActivity
 import com.zn.libcommont.ext.string
 import com.zn.libcommont.ext.toDateString
 import com.zn.libcommont.log.Logging
@@ -173,6 +175,9 @@ class TargetFragmentV2 : BindingFragment<TargetFragmentMainV2Binding>() {
     private fun initHeader() {
         binding.btnToday.click {
             viewModel.setSelectedDate(LocalDate.now())
+        }
+        binding.btnMore.click {
+            startActivity<TargetTaskManageActivity>()
         }
     }
 

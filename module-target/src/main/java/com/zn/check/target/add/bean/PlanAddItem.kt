@@ -68,6 +68,7 @@ sealed class PlanAddItem {
     data class RecommendPlanItem(
         val data: TargetTaskData,
         override val startTime: Long,
+        override val isShowTime: Boolean = false,
         val completedCount: Int,    // 今天之前已经完成的次数
         val requiredCount: Int,     // 本周目标完成次数
         val futurePlannedCount: Int // 今天及以后已经规划的次数
@@ -77,6 +78,7 @@ sealed class PlanAddItem {
             Objects.hash(
                 data.diffHash,
                 startTime,
+                isShowTime,
                 completedCount,
                 requiredCount,
                 futurePlannedCount
@@ -89,7 +91,6 @@ sealed class PlanAddItem {
      */
     data class NormalPlanItem(
         val data: TargetTaskData,
-
         override val startTime: Long,
         override val isShowTime: Boolean = false,
         override val isDragging: Boolean = false,

@@ -78,34 +78,101 @@
 
     </androidx.cardview.widget.CardView>
 
-    <com.zn.check.target.add.create.TargetCategoryPicker
-        android:id="@+id/picker_type"
-        android:layout_width="120dp"
-        android:layout_height="96dp"
-        android:layout_marginTop="32dp"
-        android:background="@drawable/base_bg_bottom_sheet"
-        app:layout_constraintTop_toBottomOf="@+id/layout_list"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:tcp_selectedTextSize="18sp"
-        app:tcp_unselectedTextSize="14sp"
-        app:tcp_selectedTextColor="@color/base_color_text"
-        app:tcp_unselectedTextColor="@color/base_color_black_10"
-        app:tcp_optionHeight="32dp"/>
+   <!-- 选择类型-->
+   <include
+       android:id="@+id/layout_type_item"
+       android:layout_width="match_parent"
+       android:layout_height="48dp"
+       android:layout_marginTop="16dp"
+       app:layout_constraintTop_toBottomOf="@+id/layout_list"
+       layout="@layout/target_layout_task_edit_item"/>
 
-    <com.zn.check.target.add.create.SemiCirclePickerView
-        android:id="@+id/picker_times"
-        android:layout_width="160dp"
-        android:layout_height="160dp"
-        android:layout_marginTop="8dp"
-        app:scpv_dialRotation="-90"
-        app:scpv_smallTickColor="@color/base_color_black_10"
-        app:scpv_majorTickColor="@color/base_color_black_10"
-        app:scpv_selectedTickColor="@color/base_color_text_gray2"
-        app:scpv_selectedTextColor="@color/base_color_text"
-        app:layout_constraintTop_toTopOf="@+id/picker_type"
-        app:layout_constraintBottom_toBottomOf="@+id/picker_type"
-        app:layout_constraintStart_toEndOf="@+id/picker_type" />
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layout_type_choose"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:background="@color/base_target_bg"
+        app:layout_constraintTop_toBottomOf="@+id/layout_type_item">
+
+        <com.zn.check.target.add.create.TargetCategoryPicker
+            android:id="@+id/picker_type"
+            android:layout_width="120dp"
+            android:layout_height="96dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:tcp_selectedTextSize="18sp"
+            app:tcp_unselectedTextSize="14sp"
+            app:tcp_selectedTextColor="@color/base_color_text"
+            app:tcp_unselectedTextColor="@color/base_color_black_10"
+            app:tcp_optionHeight="32dp"/>
+
+        <!-- 次数-->
+        <com.zn.check.target.add.create.SemiCirclePickerView
+            android:id="@+id/picker_type_times"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            app:scpv_dialRotation="-90"
+            app:scpv_smallTickColor="@color/base_color_black_10"
+            app:scpv_majorTickColor="@color/base_color_black_10"
+            app:scpv_selectedTickColor="@color/base_color_text_gray2"
+            app:scpv_selectedTextColor="@color/base_color_text"
+            app:layout_constraintTop_toTopOf="@+id/picker_type"
+            app:layout_constraintBottom_toBottomOf="@+id/picker_type"
+            app:layout_constraintStart_toEndOf="@+id/picker_type" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <!-- 选择开始时间-->
+    <include
+        android:id="@+id/layout_start_time_item"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        app:layout_constraintTop_toBottomOf="@+id/layout_type_choose"
+        layout="@layout/target_layout_task_edit_item"/>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layout_start_time_choose"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/base_target_bg"
+        app:layout_constraintTop_toBottomOf="@+id/layout_start_time_item">
+
+        <!-- 开始时间-->
+        <com.zn.check.target.add.create.SemiCirclePickerView
+            android:id="@+id/picker_hour"
+            android:layout_width="0dp"
+            android:layout_height="160dp"
+            android:layout_marginStart="64dp"
+            app:scpv_dialRotation="90"
+            app:scpv_smallTickColor="@color/base_progress_gray_30"
+            app:scpv_majorTickColor="@color/base_progress_gray_30"
+            app:scpv_selectedTickColor="@color/base_color_text"
+            app:scpv_selectedTextColor="@color/base_color_text"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/picker_minute"/>
+
+        <com.zn.check.target.add.create.SemiCirclePickerView
+            android:id="@+id/picker_minute"
+            android:layout_width="0dp"
+            android:layout_height="160dp"
+            android:layout_marginEnd="64dp"
+            app:scpv_dialRotation="-90"
+            app:scpv_smallTickColor="@color/base_progress_gray_30"
+            app:scpv_majorTickColor="@color/base_progress_gray_30"
+            app:scpv_selectedTickColor="@color/base_color_text"
+            app:scpv_selectedTextColor="@color/base_color_text"
+            app:layout_constraintTop_toTopOf="@+id/picker_hour"
+            app:layout_constraintStart_toEndOf="@+id/picker_hour"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
 
     <androidx.cardview.widget.CardView
         android:id="@+id/layout_create"
@@ -165,36 +232,13 @@
 
     </androidx.cardview.widget.CardView>
 
-    <androidx.cardview.widget.CardView
-        android:id="@+id/btn_close_or_add"
-        android:layout_width="@dimen/base_main_tab_height"
-        android:layout_height="@dimen/base_main_tab_height"
-        android:layout_marginBottom="@dimen/base_main_tab_margin_bottom"
-        android:clickable="true"
-        android:focusable="true"
-        android:stateListAnimator="@animator/target_add_button_state"
+    <!-- 子类按钮区域 -->
+    <FrameLayout
+        android:id="@+id/container_buttons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:cardBackgroundColor="@color/base_color_white_85"
-        app:cardCornerRadius="26dp"
-        app:cardElevation="16dp">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center">
-
-            <ImageView
-                android:id="@+id/iv_close_or_add"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:rotation="45"
-                android:src="@drawable/base_svg_plus"
-                app:tint="@color/base_color_text" />
-
-        </LinearLayout>
-
-    </androidx.cardview.widget.CardView>
+        app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
