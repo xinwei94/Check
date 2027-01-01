@@ -50,10 +50,10 @@ class MainActivity : BaseActivity() {
     }
 
     private fun initView() = with(binding) {
-        tabTarget.setRes(TabItem(TAB_INDEX_TARGET, R.string.app_target, com.zn.check.base.R.drawable.base_svg_target))
-        tabCheck.setRes(TabItem(TAB_INDEX_CHECK, R.string.app_check, com.zn.check.base.R.drawable.base_svg_file_text))
-        tabTimer.setRes(TabItem(TAB_INDEX_TIMER, R.string.app_timer, com.zn.check.base.R.drawable.base_svg_clock))
-        tabMe.setRes(TabItem(TAB_INDEX_ME, R.string.app_me, com.zn.check.base.R.drawable.base_svg_pie_chart))
+        tabTarget.setRes(TabItem(TAB_INDEX_TARGET, R.string.app_target, com.zn.check.base.R.drawable.base_svg_ui_target, com.zn.check.base.R.drawable.base_svg_ui_target_check))
+        tabCheck.setRes(TabItem(TAB_INDEX_CHECK, R.string.app_check, com.zn.check.base.R.drawable.base_svg_ui_list_alt, com.zn.check.base.R.drawable.base_svg_ui_list_alt_check))
+        tabTimer.setRes(TabItem(TAB_INDEX_TIMER, R.string.app_timer, com.zn.check.base.R.drawable.base_svg_ui_alarm, com.zn.check.base.R.drawable.base_svg_ui_alarm_on))
+        tabMe.setRes(TabItem(TAB_INDEX_ME, R.string.app_me, com.zn.check.base.R.drawable.base_svg_ui_person, com.zn.check.base.R.drawable.base_svg_ui_manage_accounts))
         updateTabSelect(TAB_INDEX_TARGET)
     }
 

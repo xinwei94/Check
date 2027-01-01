@@ -184,6 +184,20 @@ fun LocalDate.isSameMonth(other: LocalDate): Boolean {
 }
 
 /**
+ * 是否是工作日（周一至周五）
+ */
+fun LocalDate.isWeekday(): Boolean {
+    return dayOfWeek.value in 1..5
+}
+
+/**
+ * 是否是周末
+ */
+fun LocalDate.isWeekend(): Boolean {
+    return dayOfWeek.value in 6..7
+}
+
+/**
  * 从某天零点到当前时间的毫秒数(考虑时区)
  * * 过去的日期：返回大于一天的毫秒数。
  * * 今天：返回当天零点到当前时间的毫秒数。

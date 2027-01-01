@@ -37,6 +37,7 @@ import com.zn.check.target.main.bean.TargetMainPlanItem
 import com.zn.check.target.main.bean.TargetMainPlanItemDiffCallback
 import com.zn.check.target.main.binder.CalendarDayBinder
 import com.zn.check.target.main.binder.TargetMainPlanTaskBinder
+import com.zn.check.target.main.dialog.TaskCompletedDialog
 import com.zn.check.target.main.vm.TargetMainViewModel
 import com.zn.check.target.main.vm.TimerViewModel
 import com.zn.check.target.manage.TargetTaskManageActivity
@@ -110,7 +111,9 @@ class TargetFragmentV2 : BindingFragment<TargetFragmentMainV2Binding>() {
                     viewModel.selectedDate.collect { date ->
                         // date 发生变化时回调
                         date ?: return@collect
-                        binding.tvMonth.text = R.string.target_main_month_title.string(date.year, date.monthValue)
+
+                        binding.tvMonth.text = "${date.monthValue}"
+                        binding.tvYear.text = R.string.target_main_year_title.string(date.year)
                         binding.tvSelectedDate.text = date.toDateOffsetString()
                         animateAddBtn(date.isBeforeToday()) // 添加按钮显隐动画
                         showTodayBtn(date.isToday().not())
@@ -162,8 +165,6 @@ class TargetFragmentV2 : BindingFragment<TargetFragmentMainV2Binding>() {
                 timerViewModel.start()
             }
         }
-
-
 
         viewModel.setSelectedDate(LocalDate.now())
     }
@@ -237,12 +238,24 @@ class TargetFragmentV2 : BindingFragment<TargetFragmentMainV2Binding>() {
         planListAdapter.apply {
             register(TargetMainPlanTaskBinder(
                 onItemClick = { item ->
-                    viewModel.handlePlanTaskClick(item)
+                    handleClickPlanTaskItem(item)
                 },
                 onSubtaskClick = { item, subtask ->
                     viewModel.handleSubtaskClick(item, subtask)
                 }
             ))
+        }
+    }
+
+    private fun handleClickPlanTaskItem(item: TargetMainPlanItem.NormalPlanTaskItem) {
+        if (item.data.subtasks.isNullOrEmpty()) {
+            TaskCompletedDialog.newInstance(item.data.task, item.data.isCompleted).apply {
+                setClickCallback {
+                    viewModel.handlePlanTaskClick(item)
+                }
+            }.show(childFragmentManager)
+        } else {
+            viewModel.handlePlanTaskClick(item)
         }
     }
 

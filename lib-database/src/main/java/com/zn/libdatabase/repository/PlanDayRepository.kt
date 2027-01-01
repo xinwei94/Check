@@ -98,7 +98,7 @@ class PlanDayRepository {
 
     /**
      * 筛选出本周完成或规划次数还不够的任务
-     * 包含TaskType=2,3,4 (每天/工作日/每周)
+     * 包含TaskType=2,3,4,5 (每天/每周/工作日/周末)
      */
     suspend fun getIncompleteTasksByWeek(
         startDate: LocalDate,

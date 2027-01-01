@@ -159,6 +159,7 @@ interface PlanDayDao {
             WHEN t.type = 2 THEN 7 * t.times
             WHEN t.type = 3 THEN t.times
             WHEN t.type = 4 THEN t.times
+            WHEN t.type = 5 THEN t.times
             ELSE 0
         END AS requiredCount,
 
@@ -178,7 +179,7 @@ interface PlanDayDao {
         ON t.id = p.taskId
         AND p.planDate BETWEEN :startDate AND :endDate
 
-    WHERE t.type IN (2, 3, 4)
+    WHERE t.type IN (2, 3, 4, 5)
     GROUP BY t.id
 
     HAVING completedCount + futurePlannedCount < requiredCount

@@ -7,6 +7,8 @@ import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
 import android.view.View
 import android.view.animation.AccelerateDecelerateInterpolator
+import android.view.animation.AccelerateInterpolator
+import android.view.animation.OvershootInterpolator
 import com.zn.check.target.R
 
 /**
@@ -65,4 +67,48 @@ fun View.stopBreathingAnim() {
     setTag(R.id.target_tag_breathing_anim, null)
     scaleX = 1f
     scaleY = 1f
+}
+
+
+/**
+ * 向上蹦出，然后逐渐消失的效果（+1动画）
+ */
+fun View.startFloatOutAnim(
+    distance: Float = 40f,
+    duration: Long = 900L,
+    onEnd: (() -> Unit)? = null
+) {
+    animate().cancel()
+
+    translationY = 0f
+    scaleX = 0.7f
+    scaleY = 0.7f
+    alpha = 1f
+    visibility = View.VISIBLE
+
+    animate()
+        .translationY(-distance * 0.3f)
+        .scaleX(1.2f)
+        .scaleY(1.2f)
+        .setDuration(200L)
+        .setInterpolator(OvershootInterpolator(1.5f))
+        .withEndAction {
+            animate()
+                .translationY(-distance)
+                .scaleX(1f)
+                .scaleY(1f)
+                .alpha(0f)
+                .setDuration(duration - 200L)
+                .setInterpolator(AccelerateInterpolator())
+                .withEndAction {
+                    visibility = View.GONE
+                    translationY = 0f
+                    scaleX = 1f
+                    scaleY = 1f
+                    alpha = 1f
+                    onEnd?.invoke()
+                }
+                .start()
+        }
+        .start()
 }

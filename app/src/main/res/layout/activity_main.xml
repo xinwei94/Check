@@ -20,7 +20,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:cardBackgroundColor="@color/base_color_white_85"
+        app:cardBackgroundColor="@color/base_color_white_90"
         app:cardCornerRadius="26dp"
         app:cardElevation="4dp">
 

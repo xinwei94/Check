@@ -19,29 +19,34 @@ enum class TargetTaskType(val typeId: Int) {
     DAY(2),
 
     /**
-     * 工作日
-     */
-    WEEKDAY(3),
-
-    /**
      * 每周
      */
-    WEEK(4),
+    WEEK(3),
+
+    /**
+     * 工作日
+     */
+    WEEKDAY(4),
+
+    /**
+     * 周末
+     */
+    WEEKEND(5),
 
     /**
      * 每月
      */
-    MONTH(5),
+    MONTH(6),
 
     /**
      * 每季度
      */
-    QUARTER(6),
+    QUARTER(7),
 
     /**
      * 每年
      */
-    YEAR(7);
+    YEAR(8);
 
     companion object {
 
@@ -57,8 +62,9 @@ enum class TargetTaskType(val typeId: Int) {
             return when (type) {
                 ONCE -> R.string.target_type_once
                 DAY -> R.string.target_type_day
-                WEEKDAY -> R.string.target_type_weekday
                 WEEK -> R.string.target_type_week
+                WEEKDAY -> R.string.target_type_weekday
+                WEEKEND -> R.string.target_type_weekend
                 MONTH -> R.string.target_type_month
                 QUARTER -> R.string.target_type_quarter
                 YEAR -> R.string.target_type_year

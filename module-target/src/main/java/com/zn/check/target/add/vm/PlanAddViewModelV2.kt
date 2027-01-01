@@ -20,6 +20,8 @@ import com.zn.check.target.utils.getDefaultTargetTask
 import com.zn.check.target.utils.longToTimeStr
 import com.zn.check.target.utils.timeToLong
 import com.zn.libcommont.ext.isBeforeToday
+import com.zn.libcommont.ext.isWeekday
+import com.zn.libcommont.ext.isWeekend
 import com.zn.libcommont.log.Logging
 import com.zn.libcommont.utils.ScreenUtils
 import com.zn.libdatabase.RepositoryProvider
@@ -114,7 +116,7 @@ class PlanAddViewModelV2 : BaseViewModel() {
         val (planItems, isCache) = queryPlanItemsWithCache(date, targetTaskMap)
 
         // 推荐的未完成任务
-        val recommendItems = queryRecommendItems(date, targetTaskMap)
+        val recommendItems = queryRecommendItems(date, planItems, targetTaskMap)
 
         // 时间线
         val placeholderItems = createPlaceholderItems()
@@ -189,7 +191,8 @@ class PlanAddViewModelV2 : BaseViewModel() {
         val list = items.map {
             if (it is PlanAddItem.NormalPlanItem
                 && it.startTime == item.startTime
-                && it.data.id == item.data.id) {
+                && it.data.id == item.data.id
+            ) {
                 it.copy(duration = duration)
             } else {
                 it
@@ -245,7 +248,8 @@ class PlanAddViewModelV2 : BaseViewModel() {
         val list = items.map {
             if (it is PlanAddItem.RecommendPlanItem
                 && it.startTime == item.startTime
-                && it.data.id == item.data.id) {
+                && it.data.id == item.data.id
+            ) {
                 it.toNormalPlanItem()
             } else {
                 it
@@ -273,7 +277,7 @@ class PlanAddViewModelV2 : BaseViewModel() {
     /**
      * 保存计划
      */
-    fun savePlan()= viewModelScope.launch {
+    fun savePlan() = viewModelScope.launch {
         val date = selectedDate.value
         if (date == null) {
             saveResult.postValue(false)
@@ -296,7 +300,8 @@ class PlanAddViewModelV2 : BaseViewModel() {
             Logging.i { "changedDate: $changedDate, task: ${tasks.size}" }
             planDayRepository.replaceDayTasks(
                 PlanDayDataEntity(date = changedDate),
-                tasks)
+                tasks
+            )
         }
 
         saveResult.postValue(true)
@@ -336,7 +341,7 @@ class PlanAddViewModelV2 : BaseViewModel() {
 
         val defaultIndex = items.indexOfFirst { it is PlanAddItem.TargetCreateItem }.takeIf { it >= 0 } ?: items.size
         val insertIndex = items.indexOfFirst { it is PlanAddItem.TargetLargeItem || it is PlanAddItem.TargetSmallItem }
-            .takeIf { it >= 0 } ?: defaultIndex
+                .takeIf { it >= 0 } ?: defaultIndex
 
         items.addAll(insertIndex, newItems.toTargetItems())
         itemList.postValue(items)
@@ -493,8 +498,13 @@ class PlanAddViewModelV2 : BaseViewModel() {
     /**
      * 推荐的未完成任务
      */
-    private suspend fun queryRecommendItems(date: LocalDate, taskMap: Map<Long, TargetTaskData>): List<PlanAddItem.RecommendPlanItem> {
-        val startDate = date.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)) //获取当前日期所在星期的周一日期（如果今天就是周一，则返回今天）
+    private suspend fun queryRecommendItems(
+        date: LocalDate,
+        planItems: List<PlanAddItem>,
+        taskMap: Map<Long, TargetTaskData>
+    ): List<PlanAddItem.RecommendPlanItem> {
+        val startDate =
+            date.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)) //获取当前日期所在星期的周一日期（如果今天就是周一，则返回今天）
         val endDate = date.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY))
         val todayDate = LocalDate.now()
         Logging.i { "date: $date, todayDate: $todayDate, [$startDate - $endDate]" }
@@ -503,10 +513,24 @@ class PlanAddViewModelV2 : BaseViewModel() {
         val result = planDayRepository.getIncompleteTasksByWeek(startDate, endDate, todayDate)
         Logging.i { "result: $result" }
 
+        // 过滤掉已有任务
+        val idSet =
+            planItems.filterIsInstance<PlanAddItem.NormalPlanItem>().mapTo(HashSet()) { it.data.id }
+        // 工作日
+        val isWeekday = date.isWeekday()
+        // 周末
+        val isWeekend = date.isWeekend()
+
         return result.mapNotNull {
             val task = taskMap[it.taskId]
-            if (task != null) {
-                it.toRecommendPlanItem(task)
+            if (task != null && idSet.contains(task.id).not()) {
+                if ((task.type == TargetTaskType.WEEKDAY && isWeekday.not())
+                    || (task.type == TargetTaskType.WEEKEND && isWeekend.not())
+                ) {
+                    null
+                } else {
+                    it.toRecommendPlanItem(task)
+                }
             } else null
         }
     }
@@ -600,8 +624,9 @@ class PlanAddViewModelV2 : BaseViewModel() {
             totalCount = totalCount,
             completedCount = (statisticsCacheMap?.get(date)?.completedCount ?: 0),
             diffCount = planTaskCountDiffMap[date],
-            isSelected = (date == selectedDate.value)).apply {
-                Logging.d { "DayItem: $this" }
+            isSelected = (date == selectedDate.value)
+        ).apply {
+            Logging.d { "DayItem: $this" }
         }
     }
 
@@ -638,7 +663,8 @@ class PlanAddViewModelV2 : BaseViewModel() {
             return items.map {
                 if (it is PlanAddItem.NormalPlanItem
                     && it.startTime == startTime
-                    && it.data.id == taskId) {
+                    && it.data.id == taskId
+                ) {
                     it.copy(
                         duration = newDuration ?: it.duration,
                         desc = newDesc ?: it.desc,

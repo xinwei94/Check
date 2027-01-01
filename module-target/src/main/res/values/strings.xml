@@ -47,8 +47,9 @@
 
     <string name="target_type_once">Once</string>
     <string name="target_type_day">Day</string>
-    <string name="target_type_weekday">Weekday</string>
     <string name="target_type_week">Week</string>
+    <string name="target_type_weekday">Weekday</string>
+    <string name="target_type_weekend">Weekend</string>
     <string name="target_type_month">Month</string>
     <string name="target_type_quarter">Quarter</string>
     <string name="target_type_year">Year</string>
@@ -59,6 +60,8 @@
     <string name="target_main_plan_empty">Nothing to do</string>
     <string name="target_main_plan_progress">Completed %1$d/%2$d</string>
     <string name="target_main_month_title">%2$d/%1$d</string>
+    <string name="target_main_year_title">/ %1$d</string>
+    <string name="target_main_task_completed">Completed</string>
 
     <string name="target_main_days_ago">%1$s days ago</string>
     <string name="target_main_days_after">After %1$s days</string>
@@ -72,6 +75,8 @@
     <string name="target_task_manage_title">Task Manage</string>
     <string name="target_task_manage_desc_type">%1$d/%2$s</string>
     <string name="target_task_manage_empty">Nothing, go create a task</string>
+
+    <string name="target_task_completed_add_one">+1</string>
 
     <string-array name="target_weekdays">
         <item>Mon</item>
