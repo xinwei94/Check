@@ -249,7 +249,7 @@ class TargetFragmentV2 : BindingFragment<TargetFragmentMainV2Binding>() {
 
     private fun handleClickPlanTaskItem(item: TargetMainPlanItem.NormalPlanTaskItem) {
         if (item.data.subtasks.isNullOrEmpty()) {
-            TaskCompletedDialog.newInstance(item.data.task, item.data.isCompleted).apply {
+            TaskCompletedDialog.newInstance(item.date, item.data.task, item.data.isCompleted).apply {
                 setClickCallback {
                     viewModel.handlePlanTaskClick(item)
                 }

@@ -9,7 +9,14 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Check" >
 
+        <activity
+            android:name=".setting.PersonSettingActivity"
+            android:theme="@style/Theme.Check"/>
+
         <activity android:name=".backup.BackupDatabaseActivity"
+            android:theme="@style/Theme.Check"/>
+
+        <activity android:name=".rivetest.RiveTestActivity"
             android:theme="@style/Theme.Check"/>
 
     </application>
